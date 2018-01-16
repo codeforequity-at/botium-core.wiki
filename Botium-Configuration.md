@@ -47,31 +47,59 @@ This is one of the most important settings, as it defines the Botium operation m
 
 ## Capabilities for operation mode "docker"
 
-Those capabilities apply to the "docker" operation mode only.
+Those capabilities apply to the "docker" operation mode only. Botium uses [Docker Compose](https://docs.docker.com/compose/) to construct a sandbox environment for a Chatbot.
 
-Botium will construct a docker container for a chatbot automatically (DOCKERIMAGE and STARTCMD capability), based on a [very generic template](https://github.com/codeforequity-at/botium-core/blob/master/src/Dockerfile.botium.template). 
+Botium will construct a docker container for a chatbot **automatically** (DOCKERIMAGE and STARTCMD capability), based on a [very generic template](https://github.com/codeforequity-at/botium-core/blob/master/src/Dockerfile.botium.template). 
+In case the Chatbot doesn't have any special requirements on the docker container, this will work in most projects.
 
-Dockerfile.botium
+In case the Chatbot has special requirements, it is possible to add a file **Dockerfile.botium** to the Chatbot source code. If Botium finds this file when constructing the docker container, this file will be used instead.
 
+In case the Chatbot depends on infrastructure components which should be placed in a docker container as well, it is possible to add a file **docker-compose.botium.override.yml** to the Chatbot source code. If Botium finds this file when constructing the docker environment, this file will be added.
+
+This behaviour enables Chatbot developers to construct a customized Sandbox environment to run nearly all flavours of Chatbots. As described [in the Botium overview](What-is-Botium-%3F), this docker environment contains mocked endpoints for major Chatbot SDKs for Botium to hook in.
 
 ### STARTCMD
-The command line to 
+The command line to start the Chatbot. This command will be run in the Chatbot directory in the docker container. For Chatbots developed in Node.js, this could be _"npm start"_ for example, or _"NODE_ENV=dev node index.js"_.
+
+### DOCKERCOMPOSEPATH
+_Default: "docker-compose"_
+
+The path the the Docker Compose executable.
+
+### DOCKERIMAGE
+_Default: "node:boron"_
+
+The docker image to use for the Chatbot. As Botium itself is developed in Node.js, the default docker image is for Node.js as well.
+
+### DOCKERUNIQUECONTAINERNAMES
+_Default: "false"_
+
+Botium names the constructed docker container according to the project name. When running multiple Botium instances in parallel, it can be useful to set this capability to "true" so the container names for parallel sessions won't interfere.
+
+### DOCKERSYSLOGPORT and DOCKERSYSLOGPORT_RANGE
+_Default: DOCKERSYSLOGPORT_RANGE "47100-47299"_
+
+Botium collects the console output from the Chatbot docker container with an [integrated syslog server](https://docs.docker.com/engine/admin/logging/syslog/). When running multiple Botium instances in parallel, it can be useful to select different tcp port ranges for each session. When using the "DOCKERSYSLOGPORT_RANGE" option, Botium will select the first free tcp port in this range.
+
+***
+_The following settings are required for Facebook Chatbots only_
+
+### FACEBOOK_API
+When this capability is "true", Botium will add the mocked Facebook SDK endpoint to the docker environment.
+
+### FACEBOOK_WEBHOOK_PORT
 
 
-  STARTCMD: 'STARTCMD',
-  DOCKERCOMPOSEPATH: 'DOCKERCOMPOSEPATH',
-  DOCKERIMAGE: 'DOCKERIMAGE',
-  DOCKERUNIQUECONTAINERNAMES: 'DOCKERUNIQUECONTAINERNAMES',
-  DOCKERSYSLOGPORT: 'DOCKERSYSLOGPORT',
-  DOCKERSYSLOGPORT_RANGE: 'DOCKERSYSLOGPORT_RANGE',
+### FACEBOOK_WEBHOOK_PATH
 
-  // Facebook Mocker Settings
-  FACEBOOK_API: 'FACEBOOK_API',
-  FACEBOOK_WEBHOOK_PORT: 'FACEBOOK_WEBHOOK_PORT',
-  FACEBOOK_WEBHOOK_PATH: 'FACEBOOK_WEBHOOK_PATH',
-  FACEBOOK_PUBLISHPORT: 'FACEBOOK_PUBLISHPORT',
-  FACEBOOK_PUBLISHPORT_RANGE: 'FACEBOOK_PUBLISHPORT_RANGE',
-  FACEBOOK_SEND_DELIVERY_CONFIRMATION: 'FACEBOOK_SEND_DELIVERY_CONFIRMATION',
+### FACEBOOK_PUBLISHPORT and FACEBOOK_PUBLISHPORT_RANGE
+_Default: FACEBOOK_PUBLISHPORT_RANGE "46300-46499"_
+
+
+### FACEBOOK_SEND_DELIVERY_CONFIRMATION
+_Default: "true"_
+
+
   // Slack Mocker Settings
   SLACK_API: 'SLACK_API',
   SLACK_EVENT_PORT: 'SLACK_EVENT_PORT',
