@@ -87,28 +87,47 @@ _The following settings are required for Facebook Chatbots only_
 ### FACEBOOK_API
 When this capability is "true", Botium will add the mocked Facebook SDK endpoint to the docker environment.
 
-### FACEBOOK_WEBHOOK_PORT
-
-
-### FACEBOOK_WEBHOOK_PATH
+### FACEBOOK_WEBHOOK_PORT and FACEBOOK_WEBHOOK_PATH
+Botium needs to know the TCP port and the [Facebook Webhook url path](https://developers.facebook.com/docs/messenger-platform/webhook) of the Chatbot. The hostname will be derived from the docker environment.
+For a Chatbot developed with [Botkit](https://github.com/howdyai/botkit), typical settings are:
+* FACEBOOK_WEBHOOK_PORT: 3000
+* FACEBOOK_WEBHOOK_PATH: "facebook/receive"
 
 ### FACEBOOK_PUBLISHPORT and FACEBOOK_PUBLISHPORT_RANGE
 _Default: FACEBOOK_PUBLISHPORT_RANGE "46300-46499"_
 
+Botium connects to the mocked endpoint on one of these ports. It could be required to change this if you are running parallel session of Botium.
 
 ### FACEBOOK_SEND_DELIVERY_CONFIRMATION
 _Default: "true"_
 
+In case the Facebook Chatbot requires a [delivery confirmation](https://developers.facebook.com/docs/messenger-platform/reference/webhook-events/message-deliveries) to work properly, set this capability to "true".
 
-  // Slack Mocker Settings
-  SLACK_API: 'SLACK_API',
-  SLACK_EVENT_PORT: 'SLACK_EVENT_PORT',
-  SLACK_EVENT_PATH: 'SLACK_EVENT_PATH',
-  SLACK_OAUTH_PORT: 'SLACK_OAUTH_PORT',
-  SLACK_OAUTH_PATH: 'SLACK_OAUTH_PATH',
-  SLACK_PUBLISHPORT: 'SLACK_PUBLISHPORT',
-  SLACK_PUBLISHPORT_RANGE: 'SLACK_PUBLISHPORT_RANGE',
+***
+_The following settings are required for Slack Chatbots only_
 
+### SLACK_API
+When this capability is "true", Botium will add the mocked Slack SDK endpoint to the docker environment.
+
+### SLACK_EVENT_PORT and SLACK_EVENT_PATH
+Botium needs to know the TCP port and the [Slack Events url path](https://api.slack.com/events-api) of the Chatbot. The hostname will be derived from the docker environment.
+For a Chatbot developed with [Botkit](https://github.com/howdyai/botkit), typical settings are:
+* SLACK_EVENT_PORT: 3000
+* SLACK_EVENT_PATH: "slack/receive"
+
+### SLACK_OAUTH_PORT and SLACK_OAUTH_PATH
+Botium needs to know the TCP port and the [Slack Oauth url path](https://api.slack.com/events-api) of the Chatbot. The hostname will be derived from the docker environment.
+For a Chatbot developed with [Botkit](https://github.com/howdyai/botkit), typical settings are:
+* SLACK_OAUTH_PORT: 3000
+* SLACK_OAUTH_PATH: "oauth"
+
+### SLACK_PUBLISHPORT and SLACK_PUBLISHPORT_RANGE
+_Default: SLACK_PUBLISHPORT_RANGE "46100-46299"_
+
+Botium connects to the mocked endpoint on one of these ports. It could be required to change this if you are running parallel session of Botium.
+
+***
+_The following settings are required for Bot Framework Chatbots only_
 
   // Bot Framework Mocker Settings
   BOTFRAMEWORK_API: 'BOTFRAMEWORK_API',
