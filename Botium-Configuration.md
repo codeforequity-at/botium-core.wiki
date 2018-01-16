@@ -2,7 +2,7 @@ This section describes how to configure Botium. There are two configuration conc
 
 **Capabilities** are similar to the "DesiredCapabilities" as used in Selenium and Appium: they describe in what context a Chatbot runs (or should run) and how Botium can connect to it. 
 
-**Sources** just describe where Botium can pull the Chatbot container to run. Depending on the operation mode the Chatbot container is required or not.
+**Sources** describe where Botium can pull the Chatbot container to run. Depending on the operation mode the Chatbot container is required or not.
 
 Botium supports handing over custom **Environment** variables to a Chatbot container (depending on the operation mode, of course).
 
@@ -37,7 +37,7 @@ When waiting for a Chatbot response, this is the default timeout (in millisecond
 ### BOTIUMGRIDURL and BOTIUMAPITOKEN
 Making Botium to connect to a remote service running Botium Grid, using the given API Token.
 
-### CONTAINERMODE
+### CONTAINERMODE *
 _Default: "docker"_
 
 This is one of the most important settings, as it defines the Botium operation mode. The valid values are:
@@ -87,7 +87,7 @@ _The following settings are required for Facebook Chatbots only_
 ### FACEBOOK_API
 When this capability is "true", Botium will add the mocked Facebook SDK endpoint to the docker environment.
 
-### FACEBOOK_WEBHOOK_PORT and FACEBOOK_WEBHOOK_PATH
+### FACEBOOK_WEBHOOK_PORT and FACEBOOK_WEBHOOK_PATH *
 Botium needs to know the TCP port and the [Facebook Webhook url path](https://developers.facebook.com/docs/messenger-platform/webhook) of the Chatbot. The hostname will be derived from the docker environment.
 For a Chatbot developed with [Botkit](https://github.com/howdyai/botkit), typical settings are:
 * FACEBOOK_WEBHOOK_PORT: 3000
@@ -109,13 +109,13 @@ _The following settings are required for Slack Chatbots only_
 ### SLACK_API
 When this capability is "true", Botium will add the mocked Slack SDK endpoint to the docker environment.
 
-### SLACK_EVENT_PORT and SLACK_EVENT_PATH
+### SLACK_EVENT_PORT and SLACK_EVENT_PATH *
 Botium needs to know the TCP port and the [Slack Events url path](https://api.slack.com/events-api) of the Chatbot. The hostname will be derived from the docker environment.
 For a Chatbot developed with [Botkit](https://github.com/howdyai/botkit), typical settings are:
 * SLACK_EVENT_PORT: 3000
 * SLACK_EVENT_PATH: "slack/receive"
 
-### SLACK_OAUTH_PORT and SLACK_OAUTH_PATH
+### SLACK_OAUTH_PORT and SLACK_OAUTH_PATH *
 Botium needs to know the TCP port and the [Slack Oauth url path](https://api.slack.com/events-api) of the Chatbot. The hostname will be derived from the docker environment.
 For a Chatbot developed with [Botkit](https://github.com/howdyai/botkit), typical settings are:
 * SLACK_OAUTH_PORT: 3000
@@ -132,11 +132,11 @@ _The following settings are required for Bot Framework Chatbots only_
 ### BOTFRAMEWORK_API
 When this capability is "true", Botium will add the mocked Bot Framework endpoint to the docker environment.
 
-### BOTFRAMEWORK_APP_ID
+### BOTFRAMEWORK_APP_ID *
 ### BOTFRAMEWORK_CHANNEL_ID
 _Default: "facebook"_
 
-### BOTFRAMEWORK_WEBHOOK_PORT and BOTFRAMEWORK_WEBHOOK_PATH
+### BOTFRAMEWORK_WEBHOOK_PORT and BOTFRAMEWORK_WEBHOOK_PATH *
 _Default: BOTFRAMEWORK_WEBHOOK_PATH "api/messages"_
 _Default: BOTFRAMEWORK_WEBHOOK_PORT "3978"_
 
@@ -147,11 +147,11 @@ Botium connects to the mocked endpoint on one of these ports. It could be requir
 
 ## Capabilities for operation mode "fbdirect"
 
-### FB_PAGEID
+### FB_PAGEID *
 
-### FB_USER
+### FB_USER *
 
-### FB_PASSWORD
+### FB_PASSWORD *
 
 ## Capabilities for operation mode "watsonconversation"
 
@@ -161,25 +161,42 @@ _Default: "https://gateway.watsonplatform.net/conversation/api"_
 ### WATSONCONVERSATION_VERSION_DATE
 _Default: "2017-05-26"_
 
-### WATSONCONVERSATION_USER
+### WATSONCONVERSATION_USER *
 
-### WATSONCONVERSATION_PASSWORD
+### WATSONCONVERSATION_PASSWORD *
 
-### WATSONCONVERSATION_WORKSPACE_ID
+### WATSONCONVERSATION_WORKSPACE_ID *
 
 # Source
 
- LOCALPATH: 'LOCALPATH',
-  GITPATH: 'GITPATH',
-  GITURL: 'GITURL',
-  GITBRANCH: 'GITBRANCH',
-  GITDIR: 'GITDIR',
-  GITPREPARECMD: 'GITPREPARECMD'
+**Sources** describe where Botium can pull the Chatbot container to run. Depending on the operation mode the Chatbot container is required or not. Currently, the Chatbot code can be retrieved from a local directory or from a git repository.
 
-[Source.LOCALPATH]: '.',
-    [Source.GITPATH]: 'git',
-    [Source.GITBRANCH]: 'master',
-    [Source.GITDIR]: '.'
+### LOCALPATH
+_Default: '.'_
+
+Botium loads the Chatbot code from a local directory. If the Botium client is integrated in the Chatbot code (for example, for running [TestMyBot](https://github.com/codeforequity-at/testmybot) test cases), it should just be ".". In case Botium is integrated into a continuous test pipeline, the directory can be different.
+
+### GITPATH
+_Default: git_
+
+The path to the git executable to load. 
+
+### GITURL *
+
+The URL to the git repository (the "git clone" url).
+
+### GITBRANCH
+_Default: "master"_
+
+The git branch to checkout.
+
+### GITDIR
+_Default: "."_
+
+In case the Chatbot code is not in the root directory of the git repository, this can be changed with this setting - the relative directory within the git repository.
+
+### GITPREPARECMD
+After cloning the git repository and checking out, there are often additional commands required to make it functional. For example, for Node.js Chatbots, this typically is something like _"npm install"_.
 
 # Environment
 
