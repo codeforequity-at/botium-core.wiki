@@ -1,0 +1,1 @@
+Depending on your Chatbot technology, there are several operation modes for Botium. 
