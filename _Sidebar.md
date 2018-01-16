@@ -4,4 +4,5 @@ Botium - The Selenium for Chatbots
 2. [Botium Configuration](Botium-Configuration)
     1. [Chatbot Capabilities](Botium-Configuration#capabilities)
     2. [Chatbot Source](Botium-Configuration#sources)
-3. [The Botium API](Botium-API)
+3. [The Botium Grid](The-Botium-Grid)
+4. [The Botium API](Botium-API)
