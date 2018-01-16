@@ -129,31 +129,43 @@ Botium connects to the mocked endpoint on one of these ports. It could be requir
 ***
 _The following settings are required for Bot Framework Chatbots only_
 
-  // Bot Framework Mocker Settings
-  BOTFRAMEWORK_API: 'BOTFRAMEWORK_API',
-  BOTFRAMEWORK_APP_ID: 'BOTFRAMEWORK_APP_ID',
-  BOTFRAMEWORK_CHANNEL_ID: 'BOTFRAMEWORK_CHANNEL_ID',
-  BOTFRAMEWORK_WEBHOOK_PORT: 'BOTFRAMEWORK_WEBHOOK_PORT',
-  BOTFRAMEWORK_WEBHOOK_PATH: 'BOTFRAMEWORK_WEBHOOK_PATH',
-  BOTFRAMEWORK_PUBLISHPORT: 'BOTFRAMEWORK_PUBLISHPORT',
-  BOTFRAMEWORK_PUBLISHPORT_RANGE: 'BOTFRAMEWORK_PUBLISHPORT_RANGE',
+### BOTFRAMEWORK_API
+When this capability is "true", Botium will add the mocked Bot Framework endpoint to the docker environment.
+
+### BOTFRAMEWORK_APP_ID
+### BOTFRAMEWORK_CHANNEL_ID
+_Default: "facebook"_
+
+### BOTFRAMEWORK_WEBHOOK_PORT and BOTFRAMEWORK_WEBHOOK_PATH
+_Default: BOTFRAMEWORK_WEBHOOK_PATH "api/messages"_
+_Default: BOTFRAMEWORK_WEBHOOK_PORT "3978"_
+
+### BOTFRAMEWORK_PUBLISHPORT and BOTFRAMEWORK_PUBLISHPORT_RANGE
+_Default: BOTFRAMEWORK_PUBLISHPORT_RANGE "46500-46699"_
+
+Botium connects to the mocked endpoint on one of these ports. It could be required to change this if you are running parallel session of Botium.
 
 ## Capabilities for operation mode "fbdirect"
 
-  // Facebook Direct API Settings
-  FB_PAGEID: 'FB_PAGEID',
-  FB_USER: 'FB_USER',
-  FB_PASSWORD: 'FB_PASSWORD',
+### FB_PAGEID
+
+### FB_USER
+
+### FB_PASSWORD
 
 ## Capabilities for operation mode "watsonconversation"
 
+### WATSONCONVERSATION_URL
+_Default: "https://gateway.watsonplatform.net/conversation/api"_
 
-  // Watson Conversation Settings
-  WATSONCONVERSATION_URL: 'WATSONCONVERSATION_URL',
-  WATSONCONVERSATION_VERSION_DATE: 'WATSONCONVERSATION_VERSION_DATE',
-  WATSONCONVERSATION_USER: 'WATSONCONVERSATION_USER',
-  WATSONCONVERSATION_PASSWORD: 'WATSONCONVERSATION_PASSWORD',
-  WATSONCONVERSATION_WORKSPACE_ID: 'WATSONCONVERSATION_WORKSPACE_ID'
+### WATSONCONVERSATION_VERSION_DATE
+_Default: "2017-05-26"_
+
+### WATSONCONVERSATION_USER
+
+### WATSONCONVERSATION_PASSWORD
+
+### WATSONCONVERSATION_WORKSPACE_ID
 
 
 
