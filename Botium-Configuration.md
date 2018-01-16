@@ -167,11 +167,32 @@ _Default: "2017-05-26"_
 
 ### WATSONCONVERSATION_WORKSPACE_ID
 
-
-
 # Source
+
+ LOCALPATH: 'LOCALPATH',
+  GITPATH: 'GITPATH',
+  GITURL: 'GITURL',
+  GITBRANCH: 'GITBRANCH',
+  GITDIR: 'GITDIR',
+  GITPREPARECMD: 'GITPREPARECMD'
+
+[Source.LOCALPATH]: '.',
+    [Source.GITPATH]: 'git',
+    [Source.GITBRANCH]: 'master',
+    [Source.GITDIR]: '.'
 
 # Environment
 
+When running in "docker"mode, Botium can hand over custom environment variables to the Chatbot. This can be used for changing the Chatbots logic or configuration. Examples:
+* For Node.js Chatbots, its generally required to set the **NODE_TLS_REJECT_UNAUTHORIZED** environment variable to "0", as the Botium endpoints for the Chatbot SDKs obviously cannot present correct HTTPS certificates.
+* **NODE_ENV** environment variable could be set to "botium" to enable customized configuration for a Botium environment.
+
 # Debugging and Logging
+
+Sometimes things just don't work. Botium uses the great [Debug library](https://github.com/visionmedia/debug) for logging and debugging purposes. Console output can be enabled by setting an environment variable before starting the Botium session:
+
+* _export DEBUG=botium*_ to enable Botium logging
+* _export DEBUG=_ to disable Botium logging
+
+Please lookup [Debug library documentation](https://github.com/visionmedia/debug) for details.
 
