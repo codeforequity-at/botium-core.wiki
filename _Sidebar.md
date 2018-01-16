@@ -1,6 +1,7 @@
 Botium - The Selenium for Chatbots
 
 1. [What is Botium ?](What-is-Botium-%3F)
+    1. [Supported Chatbot Technologies](What-is-Botium-%3F#supported-chatbot-technologies)
 2. [How does Botium work ?](How-does-Botium-work-%3F)
     1. [How does Botium connect to a chatbot?](How-does-Botium-work-%3F#how-does-botium-connect-to-a-chatbot-)
 3. [Botium Configuration](Botium-Configuration)
