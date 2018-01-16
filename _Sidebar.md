@@ -2,6 +2,6 @@ Botium - The Selenium for Chatbots
 
 1. [What is Botium ?](What-is-Botium-%3F)
 2. [Botium Configuration](Botium-Configuration)
-    1. [Capabilities](Botium-Configuration#capabilities)
-    2. [Source](Botium-Configuration#sources)
+    1. [Chatbot Capabilities](Botium-Configuration#capabilities)
+    2. [Chatbot Source](Botium-Configuration#sources)
 3. [The Botium API](Botium-API)
