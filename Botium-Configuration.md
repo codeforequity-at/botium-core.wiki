@@ -204,6 +204,10 @@ In case the Chatbot code is not in the root directory of the git repository, thi
 ### GITPREPARECMD
 After cloning the git repository and checking out, there are often additional commands required to make it functional. For example, for Node.js Chatbots, this typically is something like _"npm install"_.
 
+_Attention: this command runs **before** the application is placed in the docker container, so only installed programs on the host computer can be used_
+
+_Attention 2: on windows computers, only EXE files can be executed directly. Other files should be prefixed with **cmd /c** (for example: "cmd /c npm install"_
+
 # Environment
 
 When running in "docker"mode, Botium can hand over custom environment variables to the Chatbot. This can be used for changing the Chatbots logic or configuration. Examples:
