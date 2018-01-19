@@ -75,6 +75,16 @@ _Default: "docker-compose"_
 
 The path the the Docker Compose executable.
 
+### DOCKERMACHINEPATH
+_Default: "docker-compose"_
+
+The path the the Docker Machine executable (only applicable if DOCKERMACHINE capability is true)
+
+### DOCKERMACHINE
+_Default: false_
+
+In case the local infrastructure is based on (Docker Machine and Docker Toolbox)[https://docs.docker.com/machine/], this option has to be enabled.
+
 ### DOCKERIMAGE
 _Default: "node:boron"_
 
