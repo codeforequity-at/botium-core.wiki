@@ -52,9 +52,18 @@ Those capabilities apply to the "docker" operation mode only. Botium uses [Docke
 Botium will construct a docker container for a chatbot **automatically** (DOCKERIMAGE and STARTCMD capability), based on a [very generic template](https://github.com/codeforequity-at/botium-core/blob/master/src/Dockerfile.botium.template). 
 In case the Chatbot doesn't have any special requirements on the docker container, this will work in most projects.
 
+### Customizing the docker container
+
 In case the Chatbot has special requirements, it is possible to add a file **Dockerfile.botium** to the Chatbot source code. If Botium finds this file when constructing the docker container, this file will be used instead.
 
 In case the Chatbot depends on infrastructure components which should be placed in a docker container as well, it is possible to add a file **docker-compose.botium.override.yml** to the Chatbot source code. If Botium finds this file when constructing the docker environment, this file will be added.
+
+_Example: the Chatbot depends on a rethinkdb to work properly. A container for initializing and running rethinkdb will be added to the docker environment._
+
+Finally, in case there are local settings you have to apply to the docker containers, Botium will look for a file named
+**docker-compose.botium.override.yml** in the current working directoery and add it to the docker environment as well. 
+
+_Example: On the local machine, all connections have to pass a HTTP proxy. This can be done by adding environment variables to all docker containers._
 
 This behaviour enables Chatbot developers to construct a customized Sandbox environment to run nearly all flavours of Chatbots. As described [in the Botium overview](What-is-Botium-%3F), this docker environment contains mocked endpoints for major Chatbot SDKs for Botium to hook in.
 
