@@ -83,7 +83,7 @@ The path the the Docker Machine executable (only applicable if DOCKERMACHINE cap
 ### DOCKERMACHINE
 _Default: false_
 
-In case the local infrastructure is based on (Docker Machine and Docker Toolbox)[https://docs.docker.com/machine/], this option has to be enabled.
+In case the local infrastructure is based on [Docker Machine and Docker Toolbox](https://docs.docker.com/machine/), this option has to be enabled.
 
 ### DOCKERIMAGE
 _Default: "node:boron"_
