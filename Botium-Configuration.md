@@ -192,6 +192,25 @@ _Default: false_
 This capability will copy the Watson workspace and run the Botium script on the new workspace (and delete it afterwards). Typically, when running a large amount of tests on production conversation service, the Watson workspace should not get "polluted" with test data - enabling this capability will prevent that. 
 _Attention: as the copied workspace will run through Watson training session, it could take some time until the copied workspace is available. Botium will only continue after training is complete_
 
+## Capabilities for operation mode "simplerest"
+
+### SIMPLEREST_URL *
+
+### SIMPLEREST_METHOD
+
+### SIMPLEREST_HEADERS_TEMPLATE
+
+### SIMPLEREST_BODY_TEMPLATE
+
+### SIMPLEREST_RESPONSE_JSONPATH
+
+### SIMPLEREST_CONTEXT_JSONPATH
+
+### SIMPLEREST_INIT_TEXT
+
+### SIMPLEREST_INIT_CONTEXT
+
+
 # Source
 
 **Sources** describe where Botium can pull the Chatbot container to run. Depending on the operation mode the Chatbot container is required or not. Currently, the Chatbot code can be retrieved from a local directory or from a git repository.
