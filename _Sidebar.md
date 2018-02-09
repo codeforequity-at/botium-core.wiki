@@ -13,3 +13,4 @@
     4. [Debugging and Logging](Botium-Configuration#debugging-and-logging)
 4. [The Botium Grid](The-Botium-Grid)
 5. [The Botium API](Botium-API)
+6. [Troubleshooting](Troubleshooting)
