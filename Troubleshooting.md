@@ -19,4 +19,11 @@ There should be pretty detailed output in the console now.
 
 When running docker containers, Botium logs the output into seperate logfiles. In the "botiumwork"-directory, for each run, there is a temporary work directory created, where all artifacts, logfiles etc are places. Usually, this directory is cleaned by Botium after finishing work, but sometimes it can be useful to keep the files for investigation. Setting the **CLEANUPTEMPDIR**-capability to "false" prevents the cleanup.
 
+# Getting help
+
+You can always file an [Issue](https://github.com/codeforequity-at/botium-core/issues). Please make sure:
+* to provide the Botium configuration (in code, or attach the testmybot.json file) in the issue
+* to enable Logging output (see above) and attach it to the issue as well
+
+
 
