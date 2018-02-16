@@ -102,5 +102,8 @@ In the end, Botium is stopped and some cleanup tasks are performed.
   ...
 ```
 
+# Sample 2: Google Home Assistant - Book a room
+
+tbd
 
 
