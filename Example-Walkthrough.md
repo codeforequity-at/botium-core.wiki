@@ -1,9 +1,69 @@
 A little code is better than a thousand words ... to get a first look at what Botium feels like, this section presents a walkthrough for some of the [samples](https://github.com/codeforequity-at/botium-core/tree/master/samples).
 
+# Preparation
+
+These steps are generic and any troubles here are not related to Botium. Please use your favourite search engine for help.
+
+## Install requirements
+* Install [Node.js](https://nodejs.org/en/download/current/)
+* Install [docker](https://docs.docker.com/install/)
+* Install [docker-compose](https://docs.docker.com/compose/install/)
+
+## Initialize Botium directory
+
+Open a command line window, create a directory, initialize NPM and download Botium package.
+
+```
+mkdir botium
+cd botium
+npm init
+npm install --save botium-core
+```
+
 # Sample 1: Microsoft Bot Framework - Survey
+
 * Automating a [Sample chatbot](https://github.com/Microsoft/BotBuilder-Samples/tree/master/Node/core-CreateNewConversation) provided by Microsoft Bot Framework
-* Using [Botium container mode "docker"](https://github.com/codeforequity-at/botium-core/wiki/Botium-Configuration#capabilities-for-operation-mode-docker)
+* Using [Botium container mode](https://github.com/codeforequity-at/botium-core/wiki/Botium-Configuration#capabilities-for-operation-mode-docker) ["docker"](https://github.com/codeforequity-at/botium-core/wiki/How-does-Botium-work-%3F#operation-mode-docker-container)
 * Botium sample code [available here](https://github.com/codeforequity-at/botium-core/blob/master/samples/botframework/botiumFluent.js)
+
+Create a Javascript file (*.js) or copy the full sample code from above. The following steps comment on the full sample code.
+
+## Load botium library
+First, load the botium library and required classes.
+
+```
+const BotDriver = require('botium-core').BotDriver
+const Capabilities = require('botium-core').Capabilities
+const Source = require('botium-core').Source
+
+```
+## Configure capabilities
+Tell Botium what kind of chatbot is under test and how to connect to it. In this sample, the chatbot should be loaded into a docker container and Botium has to hook into the Microsoft Bot Framework.
+
+```
+const driver = new BotDriver()
+  .setCapability(Capabilities.PROJECTNAME, 'core-CreateNewConversation')
+  .setCapability(Capabilities.CONTAINERMODE , 'docker')
+  .setCapability(Capabilities.BOTFRAMEWORK_API, true)
+  .setCapability(Capabilities.BOTFRAMEWORK_APP_ID, 'my microsoft app id')
+  .setCapability(Capabilities.BOTFRAMEWORK_CHANNEL_ID, 'facebook')
+```
+
+## Configure chatbot repository
+Botium retrieves the chatbot code directly from the source Github repository. As an alternative, the repository could be cloned first and loaded from a local directory. In a CI environment, loading from Git usually makes more sense.
+Additionally, the command to initialize the Git repository ("npm install"), the command to start the chatbot service ("npm start") and some environment variables are required to run the sample chatbot.
+
+```
+driver.setSource(Source.GITURL, 'https://github.com/Microsoft/BotBuilder-Samples.git')
+  .setSource(Source.GITDIR, 'Node/core-CreateNewConversation')
+  .setSource(Source.GITPREPARECMD, 'npm install')
+  .setCapability(Capabilities.STARTCMD, 'npm start')
+  .setEnv('MICROSOFT_APP_ID', 'my microsoft app id')
+  .setEnv('MICROSOFT_APP_PASSWORD', 'my microsoft app password')
+  .setEnv('NODE_DEBUG', 'botbuilder')
+  .setEnv('DEBUG', '*')
+```
+
 
 
 
