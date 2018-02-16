@@ -64,8 +64,43 @@ driver.setSource(Source.GITURL, 'https://github.com/Microsoft/BotBuilder-Samples
   .setEnv('DEBUG', '*')
 ```
 
+## Running a conversation and evaluate response
+Botium provides a "[fluent interface](https://en.wikipedia.org/wiki/Fluent_interface)".
 
+First, the Botium driver is initialized (work directory created, repository downloaded, docker network constructed, ...) and started.
 
+```
+driver.BuildFluent()
+  .Start()
+  ...
+```
+
+Then, a conversation is started by sending input to the chatbot ("UserSaysText") or by waiting for a reaction from the chatbot ("WaitBotSaysText"). The conversation is tailored to the chatbot in use. In case chatbot doesn't react or shows unexpected reaction, the conversation is ended immediately.
+
+```
+  ...
+  .UserSaysText('hi bot')
+  .WaitBotSaysText((text) => assert('You\'ve been invited to a survey! It will start in a few seconds...', text))
+  .WaitBotSaysText(null, 10000, (text) => assert('Hello... What\'s your name?', text))
+  .UserSaysText('John')
+  .WaitBotSaysText((text) => assert('Hi John, How many years have you been coding?', text))
+  .UserSaysText('5')
+  .WaitBotSaysText((text) => assert('What language do you code Node using?', text))
+  .UserSaysText('CoffeeScript')
+  .WaitBotSaysText((text) => assert('Got it... John you\'ve been programming for 5 years and use CoffeeScript.', text))
+  ...
+```
+
+In the end, Botium is stopped and some cleanup tasks are performed.
+**Don't forget the "Exec" call, otherwise nothing will be executed at all!**
+
+```
+  ...
+  .Stop()
+  .Clean()
+  .Exec()
+  ...
+```
 
 
 
