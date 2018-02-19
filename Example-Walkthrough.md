@@ -102,6 +102,23 @@ In the end, Botium is stopped and some cleanup tasks are performed.
   ...
 ```
 
+## Run the program and watch output
+Now run the program as usual in a command line window.
+
+```
+[ec2-user@ip-172-30-0-104 botframework]$ node botiumFluent.js
+SUCCESS: Got Expected <You've been invited to a survey! It will start in a few seconds...>
+SUCCESS: Got Expected <Hello... What's your name?>
+SUCCESS: Got Expected <Hi John, How many years have you been coding?>
+SUCCESS: Got Expected <What language do you code Node using?>
+SUCCESS: Got Expected <Got it... John you've been programming for 5 years and use CoffeeScript.>
+READY
+[ec2-user@ip-172-30-0-104 botframework]$
+
+```
+
+_Note: to get more insights what happens under the hood, please [enable logging](Troubleshooting#enable-logging)_
+
 # Sample 2: Google Home Assistant - Book a room
 
 tbd
