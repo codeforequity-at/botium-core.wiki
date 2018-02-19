@@ -3,7 +3,6 @@
 1. [What is Botium ?](What-is-Botium-%3F)
     1. [Components](What-is-Botium-%3F#components)
     2. [Supported Chatbot Technologies](What-is-Botium-%3F#supported-chatbot-technologies)
-    3. [Relationship to TestMyBot](What-is-Botium-%3F#relationship-to-testmybot)
 2. [Example Walkthrough](Example-Walkthrough)
     1. [Preparation](Example-Walkthrough#preparation)
     2. [Sample 1: Microsoft Bot Framework - Survey](Example-Walkthrough#sample-1-microsoft-bot-framework---survey)
