@@ -202,7 +202,7 @@ _Attention: as the copied workspace will run through Watson training session, it
 
 ### SIMPLEREST_BODY_TEMPLATE
 
-### SIMPLEREST_RESPONSE_JSONPATH
+### SIMPLEREST_RESPONSE_JSONPATH(*)
 
 ### SIMPLEREST_CONTEXT_JSONPATH
 
