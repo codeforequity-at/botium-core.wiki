@@ -51,7 +51,7 @@ What’s happening there is:
 The API is aligned with Selenium and Appium — there are various capabilities to describe your chatbot application and the runtime environment.
 
 ## Page Object Model
-Selenium introduced the concept of a (Page Object Model)[https://github.com/SeleniumHQ/selenium/wiki/PageObjects] to the test automation world. Botium provides a very simple, but also very generic and standardized Page Object Model tailored to chatbots - just talking to the chatbot and listening to the chatbot:
+Selenium introduced the concept of a [Page Object Model](https://github.com/SeleniumHQ/selenium/wiki/PageObjects) to the test automation world. Botium provides a very simple, but also very generic and standardized Page Object Model tailored to chatbots - just talking to the chatbot and listening to the chatbot:
 
 ```
 driver.UserSays
