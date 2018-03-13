@@ -78,4 +78,15 @@ For sending or receiving structured messages, you can include the message conten
 
 ## Utterances syntax
 
+* First line contains a "reference code" for the utterances
+* Following lines contain sample utterances
+
+Example file:
+
+    HELLO
+    hi
+    hello
+    nice day
+
+
 # Composing in Excel files
