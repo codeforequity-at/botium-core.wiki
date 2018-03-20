@@ -115,7 +115,7 @@ Botium does it's best to support all technologies, APIs and SDKs common in a cha
 
 ## Voice Chatbots (Amazon Alexa)
 * For example, Amazon Alexa
-* Botium uses the (Web Speech API of HTML5)[https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API] to listen and talk to the chatbot
+* Botium uses the [Web Speech API of HTML5](https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API) to listen and talk to the chatbot
 
 
 
