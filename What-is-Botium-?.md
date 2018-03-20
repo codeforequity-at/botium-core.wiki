@@ -88,7 +88,7 @@ TestMyBot contains helpers for some well-known test runners (Jasmine and Mocha),
 This table gives a rough overview, what testing levels the various Botium containers are compatible with.
 
 | Container Mode | Test Execution Speed | API vs UI/UX | System Testing | Regression Testing | Continuous Testing | Smoke Testing |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- | --- | --- | --- | --- |
 | docker | medium | API | ✔ | **~** | ✔ | ✖ |
 | dialogflow| fast  | API | ✔ | ✔ | ✔ | ✖ |
 | fbdirect | slow | UI/UX | **~** | ✔ | ✖ | ✔ |
