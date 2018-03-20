@@ -83,6 +83,19 @@ Developer’s life is hard work, too. Chatbot development is made easier with th
 ## CT/CI/CD — Continuous Testing / Integration / Delivery
 TestMyBot contains helpers for some well-known test runners (Jasmine and Mocha), but can be included in other test runners and pipelines as well.
 
+# Supported Testing Levels - System Testing, Regression Testing, Continous Testing ?
+
+This table gives a rough overview, what testing levels the various Botium containers are compatible with.
+
+| Container Mode | Test Execution Speed | API vs UI/UX | System Testing | Regression Testing | Continous Testing |
+| --- | --- | --- | --- | --- | --- |
+| docker | medium | API | ✔ | ✖ | ✔ | 
+| dialogflow| fast  | API | ✔ | ✔ | **~** |
+| fbdirect | slow | UI/UX | **~** | ✔ | ✖ |
+| inprocess | fast | API | ✔ | **~** | ✔ |
+| simplerest | fast | API | ✔ | ✔ | ✔ |
+| watsonconversation | fast | API | ✔ | ✔ | ✔ |
+| webspeech | slow  | UI/UX | ✔ | ✔ | ✖ |
 
 # Supported Chatbot technologies
 
@@ -117,15 +130,3 @@ Botium does it's best to support all technologies, APIs and SDKs common in a cha
 * For example, Amazon Alexa
 * Botium uses the [Web Speech API of HTML5](https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API) to listen and talk to the chatbot
 
-# Supported Testing Levels - System Testing, Regression Testing, Continous Testing ?
-
-This table gives a rough overview, what testing levels the various Botium containers are compatible with.
-
-| Container Mode | Test Execution Speed | API vs UI/UX | System Testing | Regression Testing | Continous Testing |
-| --- | --- | --- | --- | --- | --- |
-| docker | medium | API | ✔ | ✖ | ✔ | 
-| dialogflow| fast  | API | ✔ | ✔ | **~** |
-| inprocess | fast | API | ✔ | ✖ | ✔ |
-
-
-"docker" "fbdirect" "watsonconversation", "simplerest", "webspeech", "dialogflow", "inprocess"
