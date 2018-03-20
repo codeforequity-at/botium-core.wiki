@@ -117,8 +117,15 @@ Botium does it's best to support all technologies, APIs and SDKs common in a cha
 * For example, Amazon Alexa
 * Botium uses the [Web Speech API of HTML5](https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API) to listen and talk to the chatbot
 
+# Supported Testing Levels - System Testing, Regression Testing, Continous Testing ?
+
+This table gives a rough overview, what testing levels the various Botium containers are compatible with.
+
+| Container Mode | Test Execution Speed | API vs UI/UX | System Testing | Regression Testing | Continous Testing |
+| --- | --- | --- | --- | --- | --- |
+| docker | medium | API | ✔ | ✖ | ✔ | 
+| dialogflow| fast  | API | ✔ | ✔ | **~** |
+| inprocess | fast | API | ✔ | ✖ | ✔ |
 
 
-
-
-
+"docker" "fbdirect" "watsonconversation", "simplerest", "webspeech", "dialogflow", "inprocess"
