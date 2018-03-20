@@ -17,6 +17,9 @@ driver.BuildFluent()
 
 # Convos and Utterances
 
+
+
+
 # Composing in Text files
 
 It should be so simple that everyone could compose the conversation files manually. Here is an example for a simple test conversation:
@@ -56,6 +59,14 @@ The rules are simple:
   * In case the utterance starts with a "!", the answer is checked to NOT match the text or one of the utterances samples
   
 That's it. 
+
+### Special considerations
+
+* Depending on [Botium settings](Botium-Configuration#capabilities) the bot's answers are either checked as regular expression or as simple substring matching (case sensitive or case insensitive).
+* Depending on [Botium settings](Botium-Configuration#capabilities) the text sent to the bot can be "expanded" to send every single sample utterance or just one of them (selected by random).
+* Utterances samples can be parameterized by rules of [util.format](https://millermedeiros.github.io/mdoc/examples/node_api/doc/util.html)
+  * Example: if #me shows the text "SHOW_BALANCE 123123", and there is an utterance "SHOW_BALANCE" with one of the samples "show me the balance for my account %s", the "%s" will be replaces with "123123".
+
 
 ## Structured Messages
 For sending or receiving structured messages, you can include the message content (JSON) in this conversation files as well:
