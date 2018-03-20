@@ -47,15 +47,18 @@ It should be so simple that everyone could compose the conversation files manual
 The rules are simple:
 * The first line is the name of the conversation or test case
 * The second line up to the first line starting with # is an optional description text
-* A line starting with #me will send the following text to your Chatbot
-  * Anything following will be the channel to send to - for example: #me #private will send the message to the private channel (Slack only)
-* A line starting with #bot will expect your Chatbot to answer accordingly
-  * Anything following will be the channel to listen to - for example: #bot #general will wait for a message on the #general-channel (Slack only)
+* A line starting with #me will send the text following on the next line(s) to your chatbot
+  * Anything following the #me in the same line will be the channel to send to - for example: #me #private will send the message to the private channel (Slack only)
+  * In case there is a registered utterance detected with matching reference code (see below), one of the utterance samples is selected to be sent to the chatbot (depending on [Botium settings](Botium-Configuration#capabilities)) 
+* A line starting with #bot will expect your chatbot to answer accordingly
+  * Anything following the #bot in the same line will be the channel to listen to - for example: #bot #general will wait for a message on the #general-channel (Slack only)
+  * In case there is a registered utterance detected with mathing reference code (see below), your chatbot is expected to answer with one of the sample utterances
+  * In case the utterance starts with a "!", the answer is checked to NOT match the text or one of the utterances samples
   
 That's it. 
 
 ## Structured Messages
-For sending or receiving structured messages, you can include the message content in this conversation files as well:
+For sending or receiving structured messages, you can include the message content (JSON) in this conversation files as well:
 
     #bot
     {
@@ -88,5 +91,14 @@ Example file:
     hello
     nice day
 
+An example for a convo - saying "hello" to the bot should make the bot anwer "hi" or "hello" or any other of the above utterance samples.
+
+    Reply to hello
+
+    #me
+    Hello, Bot!
+
+    #bot
+    HELLO
 
 # Composing in Excel files
