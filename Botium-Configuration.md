@@ -193,10 +193,20 @@ This capability will copy the Watson workspace and run the Botium script on the 
 _Attention: as the copied workspace will run through Watson training session, it could take some time until the copied workspace is available. Botium will only continue after training is complete_
 
 ## Capabilities for operation mode "simplerest"
+Lots of chatbots connect to a simple HTTP/JSON based API in the backend to handle user requests and prepare the responses. This container mode enabled Botium to connect to such an API.
+* HTTP POST and HTTP GET is supported
+* Session tracking is supported ("Context"). The context can be initialized and will be updated after each request/response.
 
 ### SIMPLEREST_URL *
 
+
+
+
 ### SIMPLEREST_METHOD
+__Default: GET__
+
+
+
 
 ### SIMPLEREST_HEADERS_TEMPLATE
 
