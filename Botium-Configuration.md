@@ -202,12 +202,13 @@ Lots of chatbots connect to a simple HTTP/JSON based API in the backend to handl
 This points to the URL of your endpoint. On each request, the URL can be adapted to current context and message by using Mustache rendering.
 
 **Example: Constructing the URL from context and message content**
-__https://my-api-website/api/{{context.conversation_id}}/{{msg.messageText}}__
+
+_https://my-api-website/api/{{context.conversation_id}}/{{msg.messageText}}_
 
 The URL is constructed by a base URL (https://my-api-website/api/) and extended by a context variable ("conversation_id") which has been retrieved previously and by the text of the current message to send to the chatbot.
 
 ### SIMPLEREST_METHOD
-__Default: GET__
+_Default: GET_
 
 Either GET or POST
 
@@ -217,22 +218,26 @@ If you require HTTP headers to be sent to the endpoint (for example for authoriz
 It is a JSON structure which contains key/value pairs for HTTP headers and values.
 
 **Example: Sending an API Token**
-__{ "apiToken": "testapitoken" }__
+
+_{ "apiToken": "testapitoken" }_
 
 ### SIMPLEREST_BODY_TEMPLATE
 For POST endpoints, the HTTP body to be sent to the endpoint. Again, Mustache rendering is applied, and a JSON structure is sent to the HTTP endpoint.
 
 **Example: Sending the message text and the current conversation id in the HTTP body**
-__{ "text": "{{msg.messageText}}", "conversation_id": "{{context.conversation_id}}" }__
+
+_{ "text": "{{msg.messageText}}", "conversation_id": "{{context.conversation_id}}" }_
 
 ### SIMPLEREST_RESPONSE_JSONPATH(*)
 This capability is for extracting the actual response texts from the HTTP response body of the endpoint. This is given as a [JSONPath Expression](http://goessner.net/articles/JsonPath/), and in case your endpoint returns more than one response, there can be given additional capabilities starting with the SIMPLEREST_RESPONSE_JSONPATH-prefix. Every single capability is evaluated against the HTTP response body of the endpoint, yielding one chatbot response message per expression.
 
 **Example: the "text" attribute of the JSON response contains the message content**
-__setCapability(Capabilities.SIMPLEREST_RESPONSE_JSONPATH, '$.text.*')__
+
+_setCapability(Capabilities.SIMPLEREST_RESPONSE_JSONPATH, '$.text.*')_
 
 **Example: there are additional "quick response" elements to be extracted**
-__setCapability(Capabilities.SIMPLEREST_RESPONSE_JSONPATH + '_qr', '$.quick_response.*')
+
+_setCapability(Capabilities.SIMPLEREST_RESPONSE_JSONPATH + '_qr', '$.quick_response.*')_
 
 ### SIMPLEREST_CONTEXT_JSONPATH
 The session variables you have to store in the current session context are extracted from the HTTP response body of the endpoint. This is a [JSONPath Expression](http://goessner.net/articles/JsonPath/), just use "$" to use the full HTTP response body as session context.
@@ -244,7 +249,8 @@ Some chatbots require an introductory "trigger" text from the user to start work
 The initial value for the session context.
 
 **Example: init context variable "conversation_id"**
-__{ "conversation_id": "none" }__
+
+_{ "conversation_id": "none" }_
 
 # Source
 
