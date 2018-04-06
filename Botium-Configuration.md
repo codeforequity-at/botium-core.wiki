@@ -222,11 +222,14 @@ It is a JSON structure which contains key/value pairs for HTTP headers and value
 _{ "apiToken": "testapitoken" }_
 
 ### SIMPLEREST_BODY_TEMPLATE
-For POST endpoints, the HTTP body to be sent to the endpoint. Again, Mustache rendering is applied, and a JSON structure is sent to the HTTP endpoint.
+For POST endpoints, the HTTP body to be sent to the endpoint. Again, Mustache rendering is applied.
 
 **Example: Sending the message text and the current conversation id in the HTTP body**
 
 _{ "text": "{{msg.messageText}}", "conversation_id": "{{context.conversation_id}}" }_
+
+### SIMPLEREST_BODY_RAW
+By default, a JSON structure is sent to the HTTP endpoint. If you want to send raw data (for example: x-www-form-urlencoded), set this capability to prevent JSON formating.
 
 ### SIMPLEREST_RESPONSE_JSONPATH(*)
 This capability is for extracting the actual response texts from the HTTP response body of the endpoint. This is given as a [JSONPath Expression](http://goessner.net/articles/JsonPath/), and in case your endpoint returns more than one response, there can be given additional capabilities starting with the SIMPLEREST_RESPONSE_JSONPATH-prefix. Every single capability is evaluated against the HTTP response body of the endpoint, yielding one chatbot response message per expression.
