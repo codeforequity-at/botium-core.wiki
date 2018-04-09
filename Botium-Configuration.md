@@ -181,10 +181,17 @@ _Default: "https://gateway.watsonplatform.net/conversation/api"_
 _Default: "2017-05-26"_
 
 ### WATSONCONVERSATION_USER *
+Watson user
 
 ### WATSONCONVERSATION_PASSWORD *
+Watson password
 
 ### WATSONCONVERSATION_WORKSPACE_ID *
+The Workspace ID to use. You can find it in the IBM Watson Assistant Dashboard when clicking on "View Details" in the popup menu of a workspace.
+
+### WATSONCONVERSATION_USE_INTENT
+_Default: false_
+If this capability is enabled, Botium will use the resolved intent as text output instead of the actual text output from IBM Watson.
 
 ### WATSONCONVERSATION_COPY_WORKSPACE
 _Default: false_
