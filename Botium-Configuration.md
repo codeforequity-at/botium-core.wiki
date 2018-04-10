@@ -180,11 +180,8 @@ _Default: "https://gateway.watsonplatform.net/conversation/api"_
 ### WATSONCONVERSATION_VERSION_DATE
 _Default: "2017-05-26"_
 
-### WATSONCONVERSATION_USER *
-Watson user
-
-### WATSONCONVERSATION_PASSWORD *
-Watson password
+### WATSONCONVERSATION_USER * and WATSONCONVERSATION_PASSWORD *
+Service credentials for your IBM Watson instance - see [here](https://console.bluemix.net/docs/services/watson/getting-started-credentials.html#service-credentials-for-watson-services) how to create them for your IBM Watson account.
 
 ### WATSONCONVERSATION_WORKSPACE_ID *
 The Workspace ID to use. You can find it in the IBM Watson Assistant Dashboard when clicking on "View Details" in the popup menu of a workspace.
