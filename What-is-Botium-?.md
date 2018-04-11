@@ -4,7 +4,7 @@ Just as Selenium is about automating web application and Appium is about automat
 
 Selenium is the de-facto-standard for testing web applications. Appium is the de-facto-standard for testing smartphone applications. Botium is for testing chatbot applications.
 
-![TestMyBot and Botium](https://github.com/codeforequity-at/testmybot-docs/blob/master/TestMyBot%20and%20Botium%20Overview.png)
+![TestMyBot and Botium](https://github.com/codeforequity-at/botium-docs/blob/master/TestMyBot%20and%20Botium%20Overview.png)
 
 ## The Botium Driver API
 
