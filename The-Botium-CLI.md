@@ -1,5 +1,11 @@
 The Botium CLI is a standalone program providing Botium core functions from the command line. It can be used interactivly on the command prompt or included in a build pipeline. It is available als Node.js module (if Node.js installation available) and as simple one-file, no-install executable for download.
 
+Use it for:
+* Interactively communicate with your chatbot through an emulator (console- or browser-based)
+* Automatically run all your scripted conversations against your chatbot and output a test report
+* Import conversation scripts or utterances from some source (for example, from IBM Watson workspace)
+* more to come ...
+
 # Installation
 
 In case you have Node.js installed on your system:
