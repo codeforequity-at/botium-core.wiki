@@ -31,6 +31,29 @@ Import conversation scripts or utterances from some source (for example, from IB
 
 ## botium-cli emulator
 
+Especially with structured messages, it can become uncomfortable to write conversation files manually. Botium contains two emulators to support you with browsing and writing your conversation files:
+
+### Browser Emulator
+The Botium Browser Emulator provides a simple browser interface to record and organize your test cases, and to interact with your Chatbot.
+
+![Botium Browser Emulator](https://github.com/codeforequity-at/botium-docs/blob/master/deprecated/screenshots/ide_demo.png)
+
+Running it is simple:
+
+    $ botium-cli emulator browser
+
+To specify directory holding your convo files and to specify the configuration file:
+
+    $ botium-cli emulator browser --convos=./spec/convo --config=./spec/botium.json
+
+### Console Emulator
+The Botium Console Emulator is a basic command line interface to your chatbot running within Botium . You can record and save your conversation files.
+
+![Botium Console Emulator](https://github.com/codeforequity-at/botium-docs/blob/master/deprecated/screenshots/chat.png)
+
+Running it is simple:
+
+    $ botium-cli emulator console
 
 
 
