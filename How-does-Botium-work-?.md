@@ -10,7 +10,7 @@ The connection to the Chatbot APIs are intercepted by Botium though. So, while t
 
 _Usually, no change in Chatbot behaviour or configuration is required, as Botium manipulates the host name resolution within the shared private network._
 
-![](https://github.com/codeforequity-at/testmybot-docs/blob/master/How%20Botium%20Works%20-%20Docker%20Mode.png)
+![](https://github.com/codeforequity-at/botium-docs/blob/master/How%20Botium%20Works%20-%20Docker%20Mode.png)
 
 1. Botium is initialized with Capabilities and Source settings.
 2. Botium constructs a configuration for a dockerized environment and starts it up with [docker-compose (https://docs.docker.com/compose/) within a private network.
