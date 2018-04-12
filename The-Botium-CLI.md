@@ -13,7 +13,7 @@ In case you have Node.js installed on your system:
 > npm install -g botium-cli
 ```
 
-Download of the executable - tbd
+Download latest executable, standalone program from [here](http://botium-artifacts.s3-website-eu-west-1.amazonaws.com/)
 
 # Getting help
 
