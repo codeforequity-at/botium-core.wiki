@@ -25,6 +25,30 @@ The program shows instructions on the commandline. To get help, just enter the c
 > botium-cli import help
 ...
 ```
+# Botium Capabilities configuration
+
+The chatbot capabilities are described in a configuration file. By default, the file named "botium.json" in the current directory is used, but it can be specified with the "--config" command line parameter.
+The configuration file holds capabilities, envs and sources. Configuration via environment variables is supported as well.
+
+
+```
+{
+  "botium": {
+    "Capabilities": {
+      "PROJECTNAME": "botium-sample1",
+      ....
+    },
+    "Sources: {
+      ....
+    },
+    "Envs": {
+      "NODE_TLS_REJECT_UNAUTHORIZED": 0,
+      ....
+    }
+  }
+}
+```
+
 # Commands
 
 ## botium-cli run
