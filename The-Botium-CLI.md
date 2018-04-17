@@ -6,6 +6,10 @@ Use it for:
 * Import conversation scripts or utterances from some source (for example, from IBM Watson workspace)
 * more to come ...
 
+# Usage Examples
+
+[10 Minutes: Codeless Test Automation for IBM Watson Chatbots](https://chatbotsmagazine.com/10-minutes-codeless-test-automation-for-ibm-watson-chatbots-d71eac9626d7)
+
 # Installation
 
 In case you have Node.js installed on your system:
