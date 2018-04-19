@@ -6,6 +6,38 @@ Selenium is the de-facto-standard for testing web applications. Appium is the de
 
 ![TestMyBot and Botium](https://github.com/codeforequity-at/botium-docs/blob/master/TestMyBot%20and%20Botium%20Overview.png)
 
+## The Botium-CLI
+
+The [Botium CLI](The-Botium-CLI) provides most of Botium's functionality within a simple command-line program. Installation via "npm" (if Node.js is available) or as all-in-one standalone executable.
+
+```
+Botium CLI
+
+Usage: botium-cli.js [options]
+
+Kommandos:
+  botium-cli.js run [output]     Run Botium convo files and output test report
+                                 with Mocha test runner
+  botium-cli.js import [source]  Importing conversations for Botium
+  botium-cli.js emulator         Launch Botium console emulator
+
+Optionen:
+  --help, -h     Hilfe anzeigen                                        [boolean]
+  --version, -V  Version anzeigen                                      [boolean]
+  --verbose, -v  Enable verbose output (also read from env variable
+                 "BOTIUM_VERBOSE" - "1" means verbose)         [Standard: false]
+  --convos, -C   Path to a directory holding your convo files. Can be specified
+                 more than once, ending in "--" ("... --convos dir1 dir2 dir3 --
+                 ...") (also read from env variables starting with
+                 "BOTIUM_CONVOS")                        [array] [Standard: "."]
+  --config, -c   Path to the Botium configuration file (also read from env
+                 variable "BOTIUM_CONFIG")           [Standard: "./botium.json"]
+```
+
+## Botium Scripting
+
+With [Botium Scripting](Botium-Scripting) Botium supports running scripted, pre-defined or pre-recorded conversations without using the API - valueable for users without development skills.
+
 ## The Botium Driver API
 
 Botium exports an easy-to-use API for automating starting, interacting and stopping your Chatbot application. Here is a short Botium script:
