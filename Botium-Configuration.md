@@ -6,6 +6,17 @@ This section describes how to configure Botium. There are two configuration conc
 
 Botium supports handing over custom **Environment** variables to a Chatbot container (depending on the operation mode, of course).
 
+# Configuration Source
+
+Botium reads configuration from several configuration sources:
+
+* Settings handed over to the BotDriver via the API have highest priority
+* Environment variables "BOTIUM_<capability name>" / "BOTIUM_<source setting name>" / "BOTIUM_<env name>" are read and considered
+* In case the environment variable "BOTIUM_CONFIG" points to a file, this file is read, the file format is as described [here](The-Botium-CLI#botium-capabilities-configuration).
+* In case a file "botium.json" exists in the current directory, this file is read, the file format is as described [here](The-Botium-CLI#botium-capabilities-configuration).
+
+_When using Botium in continuous build / testing / deployment environment, it is generally advised to not include passwords or other secrets in the configuration files, but handing it over with environment variables_
+
 # Capabilities
 
 Depending on the given capabilities, Botium selects a technology how to connect to a Chatbot ("operation mode"). This section describes the supported capability settings, wether they are required or optional, and the default values. There are [sample projects](https://github.com/codeforequity-at/botium-core/tree/master/samples) available showing the capabilities and the combinations in action.
