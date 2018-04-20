@@ -17,8 +17,11 @@ driver.BuildFluent()
 
 # Convos and Utterances
 
+Botium separates conversation structure from conversation content - you can read about this concept [here](https://chatbotsmagazine.com/how-to-test-a-chatbot-part-3-the-quest-for-test-cases-cb7a90238a40).
 
+When feeding Botium with **text files**, a file named "*.convo.txt" will be considered as conversation file, while a file named "*.utterances.txt" will be considered to contain utterances.
 
+When feeding Botium with **Excel files**, the worksheet names point to either conversations or utterances.
 
 # Composing in Text files
 
@@ -52,7 +55,7 @@ The rules are simple:
 * The second line up to the first line starting with # is an optional description text
 * A line starting with #me will send the text following on the next line(s) to your chatbot
   * Anything following the #me in the same line will be the channel to send to - for example: #me #private will send the message to the private channel (Slack only)
-  * In case there is a registered utterance detected with matching reference code (see below), one of the utterance samples is selected to be sent to the chatbot (depending on [Botium settings](Botium-Configuration#capabilities)) 
+  * In case there is a registered utterance detected with matching reference code (see below), the utterance samples are expanded (one conversation for each utterance) and sent to the chatbot (depending on [Botium settings](Botium-Configuration#capabilities)) 
 * A line starting with #bot will expect your chatbot to answer accordingly
   * Anything following the #bot in the same line will be the channel to listen to - for example: #bot #general will wait for a message on the #general-channel (Slack only)
   * In case there is a registered utterance detected with mathing reference code (see below), your chatbot is expected to answer with one of the sample utterances
@@ -65,7 +68,7 @@ That's it.
 * Depending on [Botium settings](Botium-Configuration#capabilities) the bot's answers are either checked as regular expression or as simple substring matching (case sensitive or case insensitive).
 * Depending on [Botium settings](Botium-Configuration#capabilities) the text sent to the bot can be "expanded" to send every single sample utterance or just one of them (selected by random).
 * Utterances samples can be parameterized by rules of [util.format](https://millermedeiros.github.io/mdoc/examples/node_api/doc/util.html)
-  * Example: if #me shows the text "SHOW_BALANCE 123123", and there is an utterance "SHOW_BALANCE" with one of the samples "show me the balance for my account %s", the "%s" will be replaces with "123123".
+  * Example: if #me shows the text "SHOW_BALANCE 123123", and there is an utterance "SHOW_BALANCE" with one of the samples "show me the balance for my account %s", the "%s" will be replaced with "123123".
 
 
 ## Structured Messages
@@ -113,3 +116,5 @@ An example for a convo - saying "hello" to the bot should make the bot anwer "hi
     HELLO
 
 # Composing in Excel files
+
+TBD
