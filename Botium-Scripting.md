@@ -10,6 +10,7 @@ Suppose the scripted conversations are all placed into a "convos" subdirectory, 
 ```
 driver.BuildFluent()
   .ReadScripts('convos')
+  .Start()
   .RunScripts()
   .Exec()
 ```
