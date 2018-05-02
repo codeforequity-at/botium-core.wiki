@@ -1,0 +1,62 @@
+## Capabilities for operation mode "simplerest"
+Lots of chatbots connect to a simple HTTP/JSON based API in the backend to handle user requests and prepare the responses. This container mode enabled Botium to connect to such an API.
+* HTTP POST and HTTP GET is supported
+* Session tracking is supported ("Context"). The context can be initialized and will be updated after each request/response and can be used for example to track a session-id (often called "conversation id") or additional conversation state information.
+* Using [Mustache templates](https://mustache.github.io/) to dynamically construct HTTP Headers, Body and URL from context ("context" scope in the mustache template) and message content ("msg" scope)
+
+### SIMPLEREST_URL *
+This points to the URL of your endpoint. On each request, the URL can be adapted to current context and message by using Mustache rendering.
+
+**Example: Constructing the URL from context and message content**
+
+_https://my-api-website/api/{{context.conversation_id}}/{{msg.messageText}}_
+
+The URL is constructed by a base URL (https://my-api-website/api/) and extended by a context variable ("conversation_id") which has been retrieved previously and by the text of the current message to send to the chatbot.
+
+### SIMPLEREST_METHOD
+_Default: GET_
+
+Either GET or POST
+
+### SIMPLEREST_HEADERS_TEMPLATE
+If you require HTTP headers to be sent to the endpoint (for example for authorization), this is the capability to configure. The headers are constructed as Mustache template and can be extended with current context or message variables.
+
+It is a JSON structure which contains key/value pairs for HTTP headers and values.
+
+**Example: Sending an API Token**
+
+_{ "apiToken": "testapitoken" }_
+
+### SIMPLEREST_BODY_TEMPLATE
+For POST endpoints, the HTTP body to be sent to the endpoint. Again, Mustache rendering is applied.
+
+**Example: Sending the message text and the current conversation id in the HTTP body**
+
+_{ "text": "{{msg.messageText}}", "conversation_id": "{{context.conversation_id}}" }_
+
+### SIMPLEREST_BODY_RAW
+By default, a JSON structure is sent to the HTTP endpoint. If you want to send raw data (for example: x-www-form-urlencoded), set this capability to prevent JSON formating.
+
+### SIMPLEREST_RESPONSE_JSONPATH(*)
+This capability is for extracting the actual response texts from the HTTP response body of the endpoint. This is given as a [JSONPath Expression](http://goessner.net/articles/JsonPath/), and in case your endpoint returns more than one response, there can be given additional capabilities starting with the SIMPLEREST_RESPONSE_JSONPATH-prefix. Every single capability is evaluated against the HTTP response body of the endpoint, yielding one chatbot response message per expression.
+
+**Example: the "text" attribute of the JSON response contains the message content**
+
+_setCapability(Capabilities.SIMPLEREST_RESPONSE_JSONPATH, '$.text.*')_
+
+**Example: there are additional "quick response" elements to be extracted**
+
+_setCapability(Capabilities.SIMPLEREST_RESPONSE_JSONPATH + '_qr', '$.quick_response.*')_
+
+### SIMPLEREST_CONTEXT_JSONPATH
+The session variables you have to store in the current session context are extracted from the HTTP response body of the endpoint. This is a [JSONPath Expression](http://goessner.net/articles/JsonPath/), just use "$" to use the full HTTP response body as session context.
+
+### SIMPLEREST_INIT_TEXT
+Some chatbots require an introductory "trigger" text from the user to start working (and maybe present a welcome message). To get the conversation rolling, the text in this capability is sent to the endpoint before actually starting the conversation. The context is evaluated (see SIMPLEREST_CONTEXT_JSONPATH), but the text response is ignored. 
+
+### SIMPLEREST_INIT_CONTEXT
+The initial value for the session context.
+
+**Example: init context variable "conversation_id"**
+
+_{ "conversation_id": "none" }_
