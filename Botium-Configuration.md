@@ -307,6 +307,7 @@ _Attention 2: on windows computers, only EXE files can be executed directly. Oth
 
 # Environment
 
-When running in "docker"mode, Botium can hand over custom environment variables to the Chatbot. This can be used for changing the Chatbots logic or configuration. Examples:
+When running in "docker" mode, Botium can hand over custom environment variables to the Chatbot. This can be used for changing the Chatbots logic or configuration. Examples:
 * For Node.js Chatbots, its generally required to set the **NODE_TLS_REJECT_UNAUTHORIZED** environment variable to "0", as the Botium endpoints for the Chatbot SDKs obviously cannot present correct HTTPS certificates.
 * **NODE_ENV** environment variable could be set to "botium" to enable customized configuration for a Botium environment.
+* **IS_BOTIUM_CONTAINER** environment variable is set to "true" to enable customized handling for a Botium environment.
