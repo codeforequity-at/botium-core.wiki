@@ -146,6 +146,7 @@ Botium does it's best to support all technologies, APIs and SDKs common in a cha
 
 ## Microsoft Bot Framework
 * If chatbot source code is available (for example, as Git repository): Botium "docker" mode
+* If chatbot is already deployed: Directline API 3.0 is supported by Botium
 * All channels supported (Facebook, Slack, Skype, ...)
 
 ## IBM Watson
