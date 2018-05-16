@@ -2,6 +2,8 @@ Welcome to the Botium Wiki!
 
 # Botium and companion projects
 
+Short introduction about Botium and the companion projects - what is my entry point ?
+
 ## Botium - The Selenium for Chatbots
 
 Botium scope is comparable to what Selenium does for Websites and Appium does for Smartphone Apps: it provides an abstraction layer to automate interaction (or better to say: communication) with a chatbot.
