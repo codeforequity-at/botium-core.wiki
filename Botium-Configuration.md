@@ -61,7 +61,17 @@ This is one of the most important settings, as it defines the Botium operation m
 
 Capabilities which are specific to the operation mode can be found in the menu on the right side.
 
+## Custom Hooks
+There are capabilities for running custom Javascript functions or command line programs during Botium script execution.
 
+* CUSTOMHOOK_ONBUILD
+* CUSTOMHOOK_ONSTART
+* CUSTOMHOOK_ONSTOP
+* CUSTOMHOOK_ONCLEAN
+
+If a function object is passed to any of these capabilities, the function fill be executed (with the current container as one and only argument). It should return a Promise to be resolved or rejected on failure.
+
+If a simple string is passed, this string is executed on command line in the directory of the current repository source, "." by default.
 
 # Source
 
