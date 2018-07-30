@@ -3,6 +3,7 @@ Lots of chatbots connect to a simple HTTP/JSON based API in the backend to handl
 * HTTP POST and HTTP GET is supported
 * Session tracking is supported ("Context"). The context can be initialized and will be updated after each request/response and can be used for example to track a session-id (often called "conversation id") or additional conversation state information.
 * Using [Mustache templates](https://mustache.github.io/) to dynamically construct HTTP Headers, Body and URL from context ("context" scope in the mustache template) and message content ("msg" scope)
+* The mustache templates are fed with a unique "conversationId" (by conversation) and a unique "stepId" (for each sent message) in the "botium" scope
 
 ### SIMPLEREST_URL *
 This points to the URL of your endpoint. On each request, the URL can be adapted to current context and message by using Mustache rendering.
@@ -60,3 +61,7 @@ The initial value for the session context.
 **Example: init context variable "conversation_id"**
 
 _{ "conversation_id": "none" }_
+
+### SIMPLEREST_PING_URL
+Botium will only start as soon as this URL is available (returns a non-error response) - for example, to wait until the bot service in the background is up and running.
+
