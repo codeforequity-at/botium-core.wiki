@@ -61,6 +61,29 @@ This is one of the most important settings, as it defines the Botium operation m
 
 Capabilities which are specific to the operation mode can be found in the menu on the right side.
 
+## Scripting Capabilities
+
+These capabilities are only evaluated if using the [Botium scripting provider](Botium-Scripting).
+
+### SCRIPTING_MATCHING_MODE
+_Default: "includeLowerCase"_
+
+Logic to use for comparing the bot response to the utterances:
+* **regexp** to use [regular expressions](https://developer.mozilla.org/de/docs/Web/JavaScript/Reference/Global_Objects/RegExp)
+* **include** to do a substring matching
+* **includeLowerCase** to do a substring matching (case ignored)
+
+### SCRIPTING_NORMALIZE_TEXT
+_Default: true_
+
+All texts can be "normalized" (cleaned by HTML tags, multiple spaces, line breaks etc)
+
+### SCRIPTING_TXT_EOL
+### SCRIPTING_XLSX_STARTROW
+### SCRIPTING_XLSX_STARTCOL
+### SCRIPTING_XLSX_SHEETNAMES
+### SCRIPTING_XLSX_SHEETNAMES_UTTERANCES
+
 ## Custom Hooks
 There are capabilities for running custom Javascript functions or command line programs during Botium script execution.
 
