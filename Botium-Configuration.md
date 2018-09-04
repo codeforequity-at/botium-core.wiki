@@ -84,6 +84,19 @@ All texts can be "normalized" (cleaned by HTML tags, multiple spaces, line break
 ### SCRIPTING_XLSX_SHEETNAMES
 ### SCRIPTING_XLSX_SHEETNAMES_UTTERANCES
 
+### SCRIPTING_UTTEXPANSION_MODE
+_Default: all_
+
+Logic to use for utterances expansion:
+* _all_: using all utterances (number of scripts grows exponential)
+* _first_: only take first utterance
+* _random_: select random utterances (count: see below)
+
+### SCRIPTING_UTTEXPANSION_RANDOM_COUNT
+_Default: 1_
+
+Number of utterances to select by random
+
 ## Custom Hooks
 There are capabilities for running custom Javascript functions or command line programs during Botium script execution.
 
