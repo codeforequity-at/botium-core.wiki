@@ -119,3 +119,24 @@ An example for a convo - saying "hello" to the bot should make the bot anwer "hi
 # Composing in Excel files
 
 TBD
+
+# Scripting Memory
+
+Within a single Botium conversation, it is possible to push some information items to a memory and reuse it later. For example:
+  * an eCommerce chatbot tells some kind of "order number" ("Your order number is X-1235123")
+  * the Botium script asks the bot later for the order status ("pls tell me the status for X-1235123")
+
+For a conversation step originating from the chatbot, use _$varname_ as a placeholder. The scripting memory is filled from this part of the chatbot output text:
+
+    #bot
+    Your order number is $orderNum
+
+For a conversation step originating from the user, again use _$varname_ as a placeholder. The scripting memory will be used to complete the text sent to the chatbot.
+
+    #me
+    pls tell me the status for $orderNum
+
+
+
+
+
