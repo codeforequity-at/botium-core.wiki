@@ -26,6 +26,7 @@
     1. [Convos and Utterances](Botium-Scripting#convos-and-utterances)
     2. [Composing in Text files](Botium-Scripting#composing-in-text-files)
     3. [Composing in Excel files](Botium-Scripting#composing-in-excel-files)
+    4. [Scripting Memory](Botium-Scripting#scripting-memory)
 6. [The Botium CLI](The-Botium-CLI)
 7. [The Botium Grid](The-Botium-Grid)
 8. [The Botium API](Botium-API)
