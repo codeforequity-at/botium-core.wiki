@@ -14,4 +14,5 @@ The connector for Dialogflow is available as Botium plugin ([here](https://githu
 ### DIALOGFLOW_INPUT_CONTEXT_NAME(_X)
 ### DIALOGFLOW_INPUT_CONTEXT_LIFESPAN(_X)
 ### DIALOGFLOW_INPUT_CONTEXT_PARAMETERS(_X)
+### DIALOGFLOW_OUTPUT_PLATFORM
 
