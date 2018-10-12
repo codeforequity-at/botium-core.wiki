@@ -52,6 +52,12 @@ _setCapability(Capabilities.SIMPLEREST_RESPONSE_JSONPATH + '_qr', '$.quick_respo
 ### SIMPLEREST_CONTEXT_JSONPATH
 The session variables you have to store in the current session context are extracted from the HTTP response body of the endpoint. This is a [JSONPath Expression](http://goessner.net/articles/JsonPath/), just use "$" to use the full HTTP response body as session context.
 
+### SIMPLEREST_MEDIA_JSONPATH
+JSONPath Expression for retrieving media attachments from response body.
+
+### SIMPLEREST_BUTTONS_JSONPATH
+JSONPath Expression for retrieving buttons from response body.
+
 ### SIMPLEREST_INIT_TEXT
 Some chatbots require an introductory "trigger" text from the user to start working (and maybe present a welcome message). To get the conversation rolling, the text in this capability is sent to the endpoint before actually starting the conversation. The context is evaluated (see SIMPLEREST_CONTEXT_JSONPATH), but the text response is ignored. 
 
