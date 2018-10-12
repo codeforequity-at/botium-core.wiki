@@ -15,7 +15,7 @@
     2. [Chatbot Capabilities](Botium-Configuration#capabilities)
         1. [Operation Mode "docker"](operation-mode-docker)
         2. [Operation Mode "fbdirect"](operation-mode-fbdirect)
-        3. [Operation Mode "watson"](operation-mode-watsonconversation)
+        3. [Operation Mode "watson"](operation-mode-watson)
         4. [Operation Mode "simplerest"](operation-mode-simplerest)
         5. [Operation Mode "dialogflow"](operation-mode-dialogflow)
         6. [Operation Mode "webspeech"](operation-mode-webspeech)
