@@ -15,7 +15,7 @@ Botium opens up a temporary local web server to inject some Botium code into the
 
 Botium uses the [opn](https://github.com/sindresorhus/opn) library to open the system default application for opening a web site. What browser is actually opened depends on system settings. To force a specific browser to be opened, the "app" option of the opn-library can be changed (for example, "chrome" on Windows).
 
-WEBSPEECH_CLOSEBROWSER
+### WEBSPEECH_CLOSEBROWSER
 _Default: true_
 
 Sometimes it can be useful to leave the browser window open after running a test case (attention: when running multiple test cases, lots of browser windows will stay open). Mainly for debugging purposes - you can open the Javascript console of the browser of WebSpeech API is failing.
