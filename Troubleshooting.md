@@ -32,7 +32,7 @@ When running docker containers, Botium logs the output into seperate logfiles. I
 
 # Getting help
 
-You can always file an [Issue](https://github.com/codeforequity-at/botium-core/issues). Please make sure:
+If you think you found a Botium bug, you can always file an [Issue](https://github.com/codeforequity-at/botium-core/issues). Please make sure:
 * to provide the Botium configuration (in code, or attach the testmybot.json file) in the issue
 * to enable Logging output (see above) and attach it to the issue as well
 
