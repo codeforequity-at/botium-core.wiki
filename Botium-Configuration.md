@@ -51,7 +51,7 @@ Making Botium to connect to a remote service running Botium Grid, using the give
 ### SIMULATE_WRITING_SPEED
 _Default: "false"_
 
-Simulates human typing speed. Falsy, or ms/keystroke.
+Simulates human typing speed. Falsy, or ms/keystroke. (Average typing speed is about 290 ms/keystroke)
 
 ### CONTAINERMODE *
 _Default: "docker"_
