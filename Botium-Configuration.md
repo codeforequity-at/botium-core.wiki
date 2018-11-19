@@ -48,6 +48,11 @@ When waiting for a Chatbot response, this is the default timeout (in millisecond
 ### BOTIUMGRIDURL and BOTIUMAPITOKEN
 Making Botium to connect to a remote service running Botium Grid, using the given API Token.
 
+### SIMULATE_WRITING_SPEED
+_Default: "false"_
+
+Simulates human typing speed. Falsy, or ms/keystroke 
+
 ### CONTAINERMODE *
 _Default: "docker"_
 
