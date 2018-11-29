@@ -57,11 +57,12 @@ The rules are simple:
 * A line starting with #me will send the text following on the next line(s) to your chatbot
   * Anything following the #me in the same line will be the channel to send to - for example: #me #private will send the message to the private channel (Slack only)
   * In case there is a registered utterance detected with matching reference code (see below), the utterance samples are expanded (one conversation for each utterance) and sent to the chatbot (depending on [Botium settings](Botium-Configuration#capabilities)) 
+  * If the message to send is not specified, then an empty message will be sent to bot
 * A line starting with #bot will expect your chatbot to answer accordingly
   * Anything following the #bot in the same line will be the channel to listen to - for example: #bot #general will wait for a message on the #general-channel (Slack only)
   * In case there is a registered utterance detected with mathing reference code (see below), your chatbot is expected to answer with one of the sample utterances
   * In case the utterance starts with a "!", the answer is checked to NOT match the text or one of the utterances samples
-  
+  * If the message to receive is not specified, then the answer wont be checked.
 That's it. 
 
 ### Special considerations
