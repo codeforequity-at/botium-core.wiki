@@ -55,6 +55,12 @@ The configuration file holds capabilities, envs and sources. Configuration via e
 
 # Commands
 
+## botium-cli init
+
+Prepare a directory for Botium usage:
+* Adds a simple botium.json
+* Adds a sample convo file
+
 ## botium-cli run
 
 Automatically run all your scripted conversations against your chatbot and output a test report
