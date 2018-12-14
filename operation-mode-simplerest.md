@@ -5,6 +5,8 @@ Lots of chatbots connect to a simple HTTP/JSON based API in the backend to handl
 * Using [Mustache templates](https://mustache.github.io/) to dynamically construct HTTP Headers, Body and URL from context ("context" scope in the mustache template) and message content ("msg" scope)
 * The mustache templates are fed with a unique "conversationId" (by conversation) and a unique "stepId" (for each sent message) in the "botium" scope
 
+_Important: In case you don't want Mustache to do URL/HTML encoding with your texts (which you typically don't want for HTTP POST endpoints), use triple braces {{{ ... }}} as placeholders instead of two_
+
 ### SIMPLEREST_URL *
 This points to the URL of your endpoint. On each request, the URL can be adapted to current context and message by using Mustache rendering.
 
