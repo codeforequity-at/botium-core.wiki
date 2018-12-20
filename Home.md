@@ -10,11 +10,11 @@ Botium scope is comparable to what Selenium does for Websites and Appium does fo
 
 **So if you are a Javascript developer trying to programmatically talk to a chatbot, [Botium](https://github.com/codeforequity-at/botium-core) is yours!**
 
-## TestMyBot - Automated Testing for Chatbots
+## Botium Bindings - Automated Testing for Chatbots
 
-TestMyBot is the technology bridge between Botium and test runners such as Jasmine, Mocha, Jest.
+Botium Bindings (former known as "TestMyBot") is the technology bridge between Botium and test runners such as Jasmine, Mocha, Jest.
 
-**So if you are into test automation and want to integrate automated chatbot testing into your CI/CD pipeline, [TestMyBot](https://github.com/codeforequity-at/testmybot) is yours!**
+**So if you are into test automation and want to integrate automated chatbot testing into your CI/CD pipeline, [Botium Bindings](https://github.com/codeforequity-at/botium-bindings) is yours!**
 
 ## Botium CLI
 
@@ -24,15 +24,3 @@ It helps in preparation and execution of test suites and test cases.
 And it is available as pre-compiled native program for Windows, Mac and LInux (x32 and x64).
 
 **So if you don't know how to start, start with the [Botium CLI](./The-Botium-CLI)!**
-
-
-
-
-
-
-
-
-
-
- 
-
