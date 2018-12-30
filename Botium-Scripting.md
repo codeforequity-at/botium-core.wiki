@@ -1,7 +1,8 @@
-Apart from accessing Botium functionality with the Botium API, Botium supports running scripted, pre-defined or pre-recorded conversations. A conversation consists of a collection of
+Apart from accessing Botium functionality with the Botium API, Botium supports running scripted, pre-defined or pre-recorded conversations, __BotiumScript__. A conversation consists of a collection of
 
 * *User inputs* which are sent to the chatbot ("UserSays")
 * *Bot responses* which are expected to be received from the chatbot ("WaitBotSays")
+* *Asserters and Logic Hooks* to add advanced assertion or conversation flow logic
 
 In case there are any differences in the bot responses from the pre-recorded scripts, the script returns a failure notification to the caller.
 
@@ -63,6 +64,9 @@ The rules are simple:
   * In case there is a registered utterance detected with mathing reference code (see below), your chatbot is expected to answer with one of the sample utterances
   * In case the utterance starts with a "!", the answer is checked to NOT match the text or one of the utterances samples
   * If the message to receive is not specified, then the answer wont be checked.
+* A line starting with #begin will be used on conversation begin only (mainly for asserters and logic hooks, see next section)
+* A line starting with #end will be used on conversation end only (mainly for asserters and logic hooks, see next section)
+
 That's it. 
 
 ### Special considerations
@@ -72,6 +76,34 @@ That's it.
 * Utterances samples can be parameterized by rules of [util.format](https://millermedeiros.github.io/mdoc/examples/node_api/doc/util.html)
   * Example: if #me shows the text "SHOW_BALANCE 123123", and there is an utterance "SHOW_BALANCE" with one of the samples "show me the balance for my account %s", the "%s" will be replaced with "123123".
 
+## Asserters and Logic Hooks
+
+Asserters and Logic Hooks are used to inject advanced assertion or conversation logic into the conversation flow. They can be added at any position inside the convo file.
+
+    Call Me Captain
+    A simple Test Case 
+
+    #me
+    PAUSE 5000
+    hello
+
+_PAUSE_ is one of the integrated logic hooks, which will just wait for a defined amount of time. The text following the asserter/logic hook reference name are the arguments, separated by a pipe sign ("|").
+
+Some asserters and logic hooks are integrated into Botium, others are available as additional NPM packages, and you can develop them on your own.
+
+__Integrated Logic Hooks:__
+* __PAUSE__ (argument: pause time in milliseconds), used in a #me section, will pause before text is sent to bot
+* __WAITFORBOT__ (argument: wait timeout in milliseconds), used in a #bot section, will wait for a bot response for given amount of milliseconds (or forever if nothing is given)
+
+__Integrated Asserters:__
+* __BUTTONS__ (arguments: button texts to look out for), used in #bot section, will assert that buttons with text are present in response
+* __MEDIA__ (arguments: media uri to look out for), used in #bot section, will assert that media files are attached in the response 
+
+__Other Asserters and Logic Hooks:__
+There are others available as NPM package you have to install first. For example, [this one](https://github.com/codeforequity-at/botium-asserter-basiclink) asserts the presence of hyperlinks in the response text.
+
+__Develop Custom Asserters:__
+Yes, this is possible, development skills required. [Sample Code](https://github.com/codeforequity-at/botium-core/tree/master/samples/logichooks) available.
 
 ## Structured Messages
 For sending or receiving structured messages, you can include the message content (JSON) in this conversation files as well:
