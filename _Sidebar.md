@@ -8,6 +8,7 @@
     1. [Preparation](Example-Walkthrough#preparation)
     2. [Sample 1: Microsoft Bot Framework - Survey](Example-Walkthrough#sample-1-microsoft-bot-framework---survey)
     3. [Sample 2: Google Home Assistant - Book a room](Example-Walkthrough#sample-2-google-home-assistant---book-a-room)
+    4. [Dialogflow Testing Tutorial](DialogFlow-Testing-Tutorial)
 3. [How does Botium work ?](How-does-Botium-work-%3F)
     1. [How does Botium connect to a chatbot?](How-does-Botium-work-%3F#how-does-botium-connect-to-a-chatbot-)
 4. [Botium Configuration](Botium-Configuration)
