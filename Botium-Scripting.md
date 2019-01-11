@@ -170,6 +170,6 @@ For a conversation step originating from the user, again use _$varname_ as a pla
     pls tell me the status for $orderNum
 
 
-
+__The scripting memory is enabled by setting the SCRIPTING_ENABLE_MEMORY capability to true__
 
 
