@@ -20,7 +20,7 @@ npm init
 npm install --save botium-core
 ```
 
-# Sample 1: Microsoft Bot Framework - Survey
+# Microsoft Bot Framework - Survey
 
 * Automating a [Sample chatbot](https://github.com/Microsoft/BotBuilder-Samples/tree/master/Node/core-CreateNewConversation) provided by Microsoft Bot Framework
 * Using [Botium container mode](https://github.com/codeforequity-at/botium-core/wiki/Botium-Configuration#capabilities-for-operation-mode-docker) ["docker"](https://github.com/codeforequity-at/botium-core/wiki/How-does-Botium-work-%3F#operation-mode-docker-container)
@@ -118,9 +118,4 @@ READY
 ```
 
 _Note: to get more insights what happens under the hood, please [enable logging](Troubleshooting#enable-logging)_
-
-# Sample 2: Google Home Assistant - Book a room
-
-tbd
-
 
