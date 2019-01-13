@@ -78,6 +78,11 @@ Logic to use for comparing the bot response to the utterances:
 * **include** to do a substring matching
 * **includeLowerCase** to do a substring matching (case ignored)
 
+### SCRIPTING_ENABLE_MEMORY
+_Default: false_
+
+Enable the [scripting memory](https://github.com/codeforequity-at/botium-core/wiki/Botium-Scripting).
+
 ### SCRIPTING_NORMALIZE_TEXT
 _Default: true_
 
