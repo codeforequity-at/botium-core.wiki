@@ -59,7 +59,7 @@ _Default: "docker"_
 This is one of the most important settings, as it defines the Botium operation mode. The valid values are:
 * **docker** for running the Chatbot in a Docker environment
 * **fbdirect** for accessing the Chatbot already deployed and running in Facebook
-* **watsonconversation** for accessing the [Watson Conversation service](https://www.ibm.com/watson/services/conversation/)
+* **watson** for accessing the [Watson Conversation service](https://www.ibm.com/watson/services/conversation/)
 * ... and some others (see menu on the right side)
 
 ## Specific Capabilities
