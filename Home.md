@@ -17,7 +17,7 @@ It helps in interactivly testing your Botium setup (by letting you communicate w
 It helps in preparation and execution of test suites and test cases.
 And it is available as pre-compiled native program for Windows, Mac and LInux (x32 and x64).
 
-**So if you don't know how to start, start with the [Botium CLI](./The-Botium-CLI)!**
+**So if you don't know how to start, start with the [Botium CLI](https://github.com/codeforequity-at/botium-cli)!**
 
 ## Botium Core
 
