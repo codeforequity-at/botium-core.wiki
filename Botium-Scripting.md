@@ -98,6 +98,9 @@ __Integrated Logic Hooks:__
 __Integrated Asserters:__
 * __BUTTONS__ (arguments: button texts to look out for), used in #bot section, will assert that buttons with text are present in response
 * __MEDIA__ (arguments: media uri to look out for), used in #bot section, will assert that media files are attached in the response 
+* __INTENT__ (arguments: intent name to look out for), used in #bot section, will assert that bot answered with the specified intent. Not compatible with all connectors.
+* __INTENT_CONFIDENCE__ (arguments: minimal accepted confidence, like "70" for 70%), used in #bot section, will assert that bot answered with at least the specified minimal confidence. Not compatible with all connectors.
+* __ENTITIES__ (arguments: expected entities like "from|to", or minimal entities like "from|..." ), used in #bot section, will assert that bot answered with the specified entities.
 
 __Other Asserters and Logic Hooks:__
 There are others available as NPM package you have to install first. For example, [this one](https://github.com/codeforequity-at/botium-asserter-basiclink) asserts the presence of hyperlinks in the response text.
