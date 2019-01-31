@@ -10,10 +10,13 @@ Botium supports handing over custom **Environment** variables to a Chatbot conta
 
 Botium reads configuration from several configuration sources:
 
-* Settings handed over to the BotDriver via the API have highest priority
-* Environment variables "BOTIUM_capability name" / "BOTIUM_source setting name" / "BOTIUM_ENV_<env name>" are read and considered
-* In case the environment variable "BOTIUM_CONFIG" points to a file, this file is read, the file format is as described [here](The-Botium-CLI#botium-capabilities-configuration).
 * In case a file "botium.json" exists in the current directory, this file is read, the file format is as described [here](The-Botium-CLI#botium-capabilities-configuration).
+* In case a file "botium.local.json" exists in the current directory, this file is read (can be used to extract sensitive information out of the botium.json file and should be added to .gitignore)
+* In case the environment variable "BOTIUM_CONFIG" points to a file, this file is read, the file format is as described [here](The-Botium-CLI#botium-capabilities-configuration).
+* Environment variables "BOTIUM_capability name" / "BOTIUM_source setting name" / "BOTIUM_ENV_<env name>" are read and considered
+* Settings handed over to the BotDriver via the API have highest priority
+
+Every step overwrites the configuration from the previous step.
 
 _When using Botium in continuous build / testing / deployment environment, it is generally advised to not include passwords or other secrets in the configuration files, but handing it over with environment variables_
 
