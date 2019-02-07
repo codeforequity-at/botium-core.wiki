@@ -106,29 +106,31 @@ __Other Asserters and Logic Hooks:__
 There are others available as NPM package you have to install first. For example, [this one](https://github.com/codeforequity-at/botium-asserter-basiclink) asserts the presence of hyperlinks in the response text.
 
 __Develop Custom Asserters:__
-Yes, this is possible, development skills required. [Sample Code](https://github.com/codeforequity-at/botium-core/tree/master/samples/logichooks) available.
+Yes, this is possible, development skills required. [Sample Code](https://github.com/codeforequity-at/botium-core/tree/master/samples/extensions/logichooks) available.
 
-## Structured Messages
-For sending or receiving structured messages, you can include the message content (JSON) in this conversation files as well:
+## User Input Methods
 
-    #bot
-    {
-        "message": {
-            "attachment": {
-                "type": "template",
-                "payload": {
-                    ....
-                }
-            }
-        }
-    }
+Main communication channel between a user and chatbot is text. Some chatbots provide simple user interface elements such as buttons:
+
+    Click a button
 
     #me
-    {
-        "postback": {
-            "payload": "White T-Shirt"
-        }
-    }
+    show me some buttons
+    
+    #bot
+    BUTTONS Button1|Button2|Button3
+    
+    #me
+    BUTTON Button1
+
+_BUTTON_ will make Botium simulate a click on a button. The implementation depends on the connector in use - for example, the [Webdriver connector](https://github.com/codeforequity-at/botium-connector-webdriverio) will look for a HTML button and simulate a user click.
+
+__Integrated User Inputs:__
+* __BUTTON__ (argument: button text), will simulate a button click
+* __MEDIA__ (argument: url to a media file), will simulate user sending a picture
+
+__Develop Custom Asserters:__
+Yes, this is possible, development skills required.
 
 ## Utterances syntax
 
