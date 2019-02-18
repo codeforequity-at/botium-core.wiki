@@ -92,10 +92,35 @@ _Default: true_
 All texts can be "normalized" (cleaned by HTML tags, multiple spaces, line breaks etc)
 
 ### SCRIPTING_TXT_EOL
+_Default: \n_
+
+Line ending character for text files.
+
 ### SCRIPTING_XLSX_STARTROW
+_Default: 2_
+
+The starting row in the excel sheets to look for convos and utterances. Counting from 1. By default, a header line is expected, which is ignored by Botium.
+
 ### SCRIPTING_XLSX_STARTCOL
+_Default: 1_
+
+The starting column in the excel sheets to look for convos and utterances. Counting from 1. You can use column letters here as well ("A", "B", ...).
+
 ### SCRIPTING_XLSX_SHEETNAMES
+Comma separated list for sheetnames to look for convos. By default, all sheets are used.
+
 ### SCRIPTING_XLSX_SHEETNAMES_UTTERANCES
+Comma separated list for sheetnames to look for utterances. By default, no sheets are used.
+
+### SCRIPTING_XLSX_EOL_SPLIT
+_Default: \r_
+
+Line ending character in Excel. You shouldn't change this.
+
+### SCRIPTING_XLSX_EOL_WRITE]
+_Default: \r\n_
+
+Line ending character for Botium assertions. You shouldn't change this.
 
 ### SCRIPTING_UTTEXPANSION_MODE
 _Default: all_
