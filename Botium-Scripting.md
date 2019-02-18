@@ -156,7 +156,20 @@ An example for a convo - saying "hello" to the bot should make the bot anwer "hi
 
 # Composing in Excel files
 
-TBD
+You can use all features of Botium in Excel files as well. Wether to use Excel or Text is up to you.
+
+Excel files for Botium have a very simple structure. For convos:
+* Left column corresponds to the _#me_ tag
+* Right column corresponds to the _#bot_ tag
+* An empty row means the convo is over, and the next will start below
+
+For utterances:
+* Left column has the utterance name
+* Right column holds the list of utterance texts
+
+_You can download an Excel file to use as a template [here](https://github.com/codeforequity-at/botium-core/blob/master/samples/scripting/convofiles/helloworld.xlsx)._
+
+You have to tell Botium the sheets and the regions to look for convos and utterances using additional capabilities - see [here](Botium-Configuration#scripting_xlsx_startrow).
 
 # Scripting Memory
 
