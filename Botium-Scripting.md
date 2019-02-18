@@ -129,7 +129,7 @@ __Integrated User Inputs:__
 * __BUTTON__ (argument: button text), will simulate a button click
 * __MEDIA__ (argument: url to a media file), will simulate user sending a picture
 
-__Develop Custom Asserters:__
+__Develop Custom User Input methods:__
 Yes, this is possible, development skills required.
 
 ## Utterances syntax
