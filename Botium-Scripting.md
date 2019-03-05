@@ -21,9 +21,9 @@ driver.BuildFluent()
 
 Botium separates conversation structure from conversation content - you can read about this concept [here](https://chatbotsmagazine.com/how-to-test-a-chatbot-part-3-the-quest-for-test-cases-cb7a90238a40).
 
-When feeding Botium with **text files**, a file named "*.convo.txt" will be considered as conversation file, while a file named "*.utterances.txt" will be considered to contain utterances.
+When feeding Botium with **text files**, a file named "*.convo.txt" will be considered as conversation file, a file named "*.pconvo.txt" will be considered as partial conversation file, while a file named "*.utterances.txt" will be considered to contain utterances.
 
-When feeding Botium with **Excel files**, the worksheet names point to either conversations or utterances.
+When feeding Botium with **Excel files**, the worksheet names point to either conversations, partial conversations or utterances.
 
 # Composing in Text files
 
@@ -94,6 +94,7 @@ Some asserters and logic hooks are integrated into Botium, others are available 
 __Integrated Logic Hooks:__
 * __PAUSE__ (argument: pause time in milliseconds), used in a #me section, will pause before text is sent to bot
 * __WAITFORBOT__ (argument: wait timeout in milliseconds), used in a #bot section, will wait for a bot response for given amount of milliseconds (or forever if nothing is given)
+* __INCLUDE__ (argument: name of a partial conversation), will insert the referenced partial conversation in the current conversation
 
 __Integrated Asserters:__
 * __BUTTONS__ (arguments: button texts to look out for), used in #bot section, will assert that buttons with text are present in response
