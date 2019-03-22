@@ -128,7 +128,7 @@ _BUTTON_ will make Botium simulate a click on a button. The implementation depen
 
 __Integrated User Inputs:__
 * __BUTTON__ (argument: button text), will simulate a button click
-* __MEDIA__ (argument: url to a media file), will simulate user sending a picture
+* __MEDIA__ (global argument baseUri: base media location, argument: url to a media file), will simulate user sending a picture (url resolved relative to the baseUri or to the convo file)
 
 __Develop Custom User Input methods:__
 Yes, this is possible, development skills required.
