@@ -95,6 +95,27 @@ __Integrated Logic Hooks:__
 * __PAUSE__ (argument: pause time in milliseconds), used in a #me section, will pause before text is sent to bot
 * __WAITFORBOT__ (argument: wait timeout in milliseconds), used in a #bot section, will wait for a bot response for given amount of milliseconds (or forever if nothing is given)
 * __INCLUDE__ (argument: name of a partial conversation), will insert the referenced partial conversation in the current conversation
+* __SET_SCRIPTING_MEMORY__ (arguments: name of the variable, new value) Sets/overwrites a variable.
+  * Can be used in #begin, #me, and #bot sections, and in botium,json as global.
+  * You should start the variable name usually without "$" (Use "$" if you want to use logic hook argument replacement) 
+  * It is executed in the end of the section. So this wont work as expected:
+
+    #me
+    SET_SCRIPTING_MEMORY orderNum|111
+    pls tell me the status for $orderNum
+
+But you can do it this way:
+
+    #begin
+    SET_SCRIPTING_MEMORY orderNum|111
+
+    #me
+    pls tell me the status for $orderNum
+
+* __CLEAR_SCRIPTING_MEMORY__ (arguments: name of the variable) Deletes a variable.
+  * Can be used in #begin, #me, and #bot sections, but not in botium,json as global. (Global clear has no sense. There is nothing to clear there)
+  * You should start the variable name usually without "$" (Use "$" if you want to use logic hook argument replacement) 
+  * It is executed in the end of the section as __SET_SCRIPTING_MEMORY__.
 
 __Integrated Asserters:__
 * __BUTTONS__ (arguments: button texts to look out for), used in #bot section, will assert that buttons with text are present in response
