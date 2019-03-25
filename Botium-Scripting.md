@@ -99,6 +99,7 @@ __Integrated Logic Hooks:__
   * Can be used in #begin, #me, and #bot sections, and in botium,json as global.
   * You should start the variable name usually without "$" (Use "$" if you want to use logic hook argument replacement) 
   * It is executed in the end of the section. 
+
 So this wont work as expected:
 
     #me
