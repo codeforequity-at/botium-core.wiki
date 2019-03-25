@@ -100,9 +100,9 @@ __Integrated Logic Hooks:__
   * You should start the variable name usually without "$" (Use "$" if you want to use logic hook argument replacement) 
   * It is executed in the end of the section. So this wont work as expected:
 
-    #me
-    SET_SCRIPTING_MEMORY orderNum|111
-    pls tell me the status for $orderNum
+        #me
+        SET_SCRIPTING_MEMORY orderNum|111
+        pls tell me the status for $orderNum
 
 But you can do it this way:
 
