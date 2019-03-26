@@ -56,6 +56,11 @@ _Default: "false"_
 
 Simulates human typing speed. Falsy, or ms/keystroke. (Average typing speed is about 290 ms/keystroke)
 
+### SCRIPTING_MEMORYEXPANSION_KEEP_ORIG
+_Default: "false"_
+
+Used while reading scripting memory from file. If it is set to true then the original convo will be kept
+
 ### CONTAINERMODE *
 _Default: "docker"_
 
