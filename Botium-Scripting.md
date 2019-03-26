@@ -223,23 +223,26 @@ But you can initialize scripting memory from file too.
 For example you will got 4, or 5 conversations (depending on SCRIPTING_MEMORYEXPANSION_DELORIG variable):
 
 Scripting memory for product
+
             |$productName
     product1|Bread
     product2|Beer
 
 Scripting memory for order number
+
                 |$orderNumber
     orderNumber1|1
     orderNumber2|100
 
 Convo
 
-#me
-Hi Bot, i want to order $orderNumber $productName
+    #me
+    Hi Bot, i want to order $orderNumber $productName
 
 Or 3, or 4 conversations this way
 
 Scripting memory for order
+
             |$productName|$orderNumber
     order1  |Bread       |1
     order1  |Beer        |1
@@ -247,8 +250,8 @@ Scripting memory for order
 
 Convo
 
-#me
-Hi Bot, i want to order $orderNumber $productName
+    #me
+    Hi Bot, i want to order $orderNumber $productName
 
 
 
