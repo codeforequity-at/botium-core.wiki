@@ -257,7 +257,7 @@ Convo
 
 ## Scripting memory system variables
 
-Some variables like year are initialized by system. They can be set from file, and from convo too, in special cases:
+Some variables like year are initialized by system.
 
  * $date: Local specific. Example: "2019-3-26"
  * $day_of_month: day of month. Example: "26" if the date is 2019-3-26
