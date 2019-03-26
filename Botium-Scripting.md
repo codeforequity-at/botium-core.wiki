@@ -255,6 +255,21 @@ Convo
     #me
     Hi Bot, i want to order $orderNumber $productName
 
+## Scripting memory system variables
+
+Some variables like year are initialized by system. They can be set from file, and from convo too, in special cases:
+
+ * $date: Local specific. Example: "2019-3-26"
+ * $day_of_month: day of month. Example: "26" if the date is 2019-3-26
+ * $day_of_week: day of week. Local specific. Example: "Monday"
+ * $month: current month. Local specific. Example: "March"
+ * $now: date and time. Local specific. Example: "2019-3-26 11:52:34"
+ * $now_ISO: date and time in ISO format. Example: "2019-03-26T10:44:02.882Z"
+ * $time: Local specific. Example: "11:51:17"
+ * $year: Example: "2019"
+
+ * $random10: 10 digit long random number. Example: "6084037818"
+ * $uuid: UUID V1. Example: "2e65c580-4fb4-11e9-b543-bf076857f1d1"
 
 
 
