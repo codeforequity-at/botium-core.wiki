@@ -218,9 +218,11 @@ For a conversation step originating from the user, again use _$varname_ as a pla
     #me
     pls tell me the status for $orderNum
 
-### But you can initialize scripting memory from file too.
+## Scripting memory file
 
-#### For example you will got 4, or 5 conversations (depending on SCRIPTING_MEMORYEXPANSION_DELORIG variable):
+You can reuse the same convo more times with Scripting Memory. This feature depends on SCRIPTING_MEMORYEXPANSION_DELORIG Capability.
+
+### Example 1, 4 convos expanded, dynamic variations
 
 Scripting memory for product
 
@@ -239,7 +241,7 @@ Convo
     #me
     Hi Bot, i want to order $orderNumber $productName
 
-#### Or 3, or 4 conversations this way
+### Example 2, 3 convos expanded, scripted variations
 
 Scripting memory for order
 
