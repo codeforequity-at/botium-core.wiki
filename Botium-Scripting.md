@@ -17,13 +17,20 @@ driver.BuildFluent()
 ```
 
 
-# Convos and Utterances
+# Convos, Utterances, Scripting Memory
 
 Botium separates conversation structure from conversation content - you can read about this concept [here](https://chatbotsmagazine.com/how-to-test-a-chatbot-part-3-the-quest-for-test-cases-cb7a90238a40).
 
-When feeding Botium with **text files**, a file named "*.convo.txt" will be considered as conversation file, a file named "*.pconvo.txt" will be considered as partial conversation file, while a file named "*.utterances.txt" will be considered to contain utterances.
+And you can reuse the same convo more times with Scripting Memory as described [here](https://github.com/codeforequity-at/botium-core/wiki/Botium-Scripting#scripting-memory).
 
-When feeding Botium with **Excel files**, the worksheet names point to either conversations, partial conversations or utterances.
+
+When feeding Botium with **text files**, 
+ * a file named "*.convo.txt" will be considered as conversation file, 
+ * a file named "*.pconvo.txt" will be considered as partial conversation file, 
+ * a file named "*.utterances.txt" will be considered to contain utterances.
+ * while a file named "*.scriptingmemory.txt" will be considered to contain scripting memory data.
+
+When feeding Botium with **Excel files**, the worksheet names point to either conversations, partial conversations utterances, or scripting memory entries.
 
 # Composing in Text files
 
@@ -210,6 +217,40 @@ For a conversation step originating from the user, again use _$varname_ as a pla
 
     #me
     pls tell me the status for $orderNum
+
+But you can initialize scripting memory from file too.
+
+For example you will got 4, or 5 conversations (depending on SCRIPTING_MEMORYEXPANSION_DELORIG variable):
+
+Scripting memory for product
+            |$productName
+    product1|Bread
+    product2|Beer
+
+Scripting memory for order number
+                |$orderNumber
+    orderNumber1|1
+    orderNumber2|100
+
+Convo
+
+#me
+Hi Bot, i want to order $orderNumber $productName
+
+Or 3, or 4 conversations this way
+
+Scripting memory for order
+            |$productName|$orderNumber
+    order1  |Bread       |1
+    order1  |Beer        |1
+    order2  |Beer        |100
+
+Convo
+
+#me
+Hi Bot, i want to order $orderNumber $productName
+
+
 
 
 __The scripting memory is enabled by setting the SCRIPTING_ENABLE_MEMORY capability to true__
