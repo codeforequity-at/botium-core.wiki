@@ -220,7 +220,7 @@ For a conversation step originating from the user, again use _$varname_ as a pla
 
 But you can initialize scripting memory from file too.
 
-For example you will got 4, or 5 conversations (depending on SCRIPTING_MEMORYEXPANSION_DELORIG variable):
+* For example you will got 4, or 5 conversations (depending on SCRIPTING_MEMORYEXPANSION_DELORIG variable):
 
 Scripting memory for product
 
@@ -239,7 +239,7 @@ Convo
     #me
     Hi Bot, i want to order $orderNumber $productName
 
-Or 3, or 4 conversations this way
+* Or 3, or 4 conversations this way
 
 Scripting memory for order
 
