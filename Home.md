@@ -4,6 +4,22 @@ For an introduction, see the [Botium in a nutshell](https://medium.com/@floriant
 
 Short introduction about Botium and the companion projects - what is my entry point ?
 
+## Botium Box - 
+
+Check out some game changing features for testing and training of chatbots:
+
+Test Management — Use the Quickstart wizzard to connect your chatbot, select test environments and datasets and start testing.
+Predefined Datasets — Botium Box comes with Datasets for various chatbot domains. Save time designing and writing conversations.
+End-to-End Testing — Test your bot from A to Z, starting on API level, moving further to the user interface and ending up talking to a device.
+GDPR and Security — Identify GDPR and Security issues with Botium.
+
+Chatbots are driving the industry. With Botium we are driving chatbots. Botium is a suite of open source software components that support chatbot makers in training and quality assurance.
+
+https://medium.com/@floriantreml/chatbot-testing-done-right-botium-box-available-now-550e40d3bdd0
+
+Botium Box is running on standard components available for free. You can install it on your own server (on premise), or use cloud providers for serverless installation, or even a mixture of those approaches.
+
+
 ## Botium Bindings - Automated Testing for Chatbots
 
 Botium Bindings (former known as "TestMyBot") is the technology bridge between Botium and test runners such as Jasmine, Mocha, Jest.
