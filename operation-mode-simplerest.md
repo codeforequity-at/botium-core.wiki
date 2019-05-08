@@ -7,6 +7,14 @@ Lots of chatbots connect to a simple HTTP/JSON based API in the backend to handl
 
 _Important: In case you don't want Mustache to do URL/HTML encoding with your texts (which you typically don't want for HTTP POST endpoints), use triple braces {{{ ... }}} as placeholders instead of two_
 
+### Some Mustache examples:
+* Using `length` scripting memory variable: `{{msg.scriptingMemory.length}}` 
+* Using `year` function: `{{fnc.year}}`
+* Using `random` function with parameter: `{{#fnc.random}}5{{/fnc.random}}`
+* Using `random` function with parameter from scripting memory: `{{#fnc.random}}{{msg.scriptingMemory.length}}{{/fnc.random}}`
+* Executing code: {{#fnc.func}} 1 + 2 {{/fnc.func}}`
+* Executing code from scripting memory: {{#fnc.func}}{{msg.scriptingMemory.javaScript}}{{/fnc.func}}`
+
 ### SIMPLEREST_URL *
 This points to the URL of your endpoint. On each request, the URL can be adapted to current context and message by using Mustache rendering.
 
