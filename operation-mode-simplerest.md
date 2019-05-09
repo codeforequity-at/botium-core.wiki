@@ -2,7 +2,8 @@
 Lots of chatbots connect to a simple HTTP/JSON based API in the backend to handle user requests and prepare the responses. This container mode enabled Botium to connect to such an API.
 * HTTP POST and HTTP GET is supported
 * Session tracking is supported ("Context"). The context can be initialized and will be updated after each request/response and can be used for example to track a session-id (often called "conversation id") or additional conversation state information.
-* Using [Mustache templates](https://mustache.github.io/) to dynamically construct HTTP Headers, Body and URL from context ("context" scope in the mustache template) and message content ("msg" scope) you can reach scripting memory too ("msg.scripting") and [all the functions as in scripting memory](https://botium.atlassian.net/wiki/spaces/BOTIUM/pages/491664/Botium+Scripting+-+BotiumScript#Scripting-memory-functions).
+* Using [Mustache templates](https://mustache.github.io/) to dynamically construct HTTP Headers, Body, URL, ConversationId, and StepId. 
+* You can use in Mustache the context ("context" scope in the mustache template) and message content ("msg" scope). You can reach scripting memory variables too ("msg.scripting") and [all the functions as in scripting memory](https://botium.atlassian.net/wiki/spaces/BOTIUM/pages/491664/Botium+Scripting+-+BotiumScript#Scripting-memory-functions).
 * The mustache templates are fed with a unique "conversationId" (by conversation) and a unique "stepId" (for each sent message) in the "botium" scope
 
 _Important: In case you don't want Mustache to do URL/HTML encoding with your texts (which you typically don't want for HTTP POST endpoints), use triple braces {{{ ... }}} as placeholders instead of two_
@@ -81,3 +82,19 @@ _{ "conversation_id": "none" }_
 ### SIMPLEREST_PING_URL
 Botium will only start as soon as this URL is available (returns a non-error response) - for example, to wait until the bot service in the background is up and running.
 
+### SIMPLEREST_PING_URL
+Botium will only start as soon as this URL is available (returns a non-error response) - for example, to wait until the bot service in the background is up and running.
+
+### SIMPLEREST_CONVERSATION_ID_TEMPLATE
+Optional Mustache template. If it is not set, then an uuid will be generated. 
+
+**Example: generating 13 digit long timestamp**
+
+_{{fnc.timestamp}}_
+
+### SIMPLEREST_STEP_ID_TEMPLATE
+Optional Mustache template. If it is not set, then an uuid will be generated. 
+
+**Example: generating 8 digit long random number**
+
+_{{#fnc.random}}8{{/fnc.random}}_
