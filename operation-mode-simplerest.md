@@ -50,7 +50,7 @@ _{ "text": "{{msg.messageText}}", "conversation_id": "{{context.conversation_id}
 By default, a JSON structure is sent to the HTTP endpoint. If you want to send raw data (for example: x-www-form-urlencoded), set this capability to prevent JSON formating.
 
 ### SIMPLEREST_RESPONSE_JSONPATH(*)
-This capability is for extracting the actual response texts from the HTTP response body of the endpoint. This is given as a [JSONPath Expression](http://goessner.net/articles/JsonPath/) [JSONPath online evaluator](https://jsonpath.com/) and in case your endpoint returns more than one response, there can be given additional capabilities starting with the SIMPLEREST_RESPONSE_JSONPATH-prefix. Every single capability is evaluated against the HTTP response body of the endpoint, yielding one chatbot response message per expression.
+This capability is for extracting the actual response texts from the HTTP response body of the endpoint. This is given as a [JSONPath Expression](http://goessner.net/articles/JsonPath/) (and [JSONPath online evaluator](https://jsonpath.com/)) and in case your endpoint returns more than one response, there can be given additional capabilities starting with the SIMPLEREST_RESPONSE_JSONPATH-prefix. Every single capability is evaluated against the HTTP response body of the endpoint, yielding one chatbot response message per expression.
 
 **Example: the "text" attribute of the JSON response contains the message content**
 
