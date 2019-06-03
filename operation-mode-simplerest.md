@@ -70,7 +70,7 @@ You can use __msg__ and __botium__ same way as __context__.
     context.contextField = 'new value'
   `
 ```
-* Java script module:
+* JavaScript module:
 ```
   SIMPLEREST_REQUEST_HOOK: `<module name>`
 ```
@@ -116,38 +116,15 @@ Botium extracts text, buttons, and media from response.:
   ]
 }
 ```
-Before Botium processes this message, you are able to alter it. 
+You can use a hook which will be invoked before Botium processes this message. Use this hook to change the message, or read some extra info from response, or write to the Mustache variables (__context__,  __msg__, __botium__):
+```
+SIMPLEREST_RESPONSE_HOOK: `
+  botMsg.messageText = botMsg.messageText || 'default message' 
+  context.messageSent = botMsg.messageText
+`
+```
 
-
-The format of the request options is described in [request npm package]( https://www.npmjs.com/package/request#requestoptions-callback)
-
-You can use this capability many ways:
-* Function:
-```
-  SIMPLEREST_REQUEST_HOOK: ({ requestOptions, context }) => {
-    requestOptions.body = { bodyField: 'val' }
-    context.contextField = 'val'
-  }
-```
-You can use __msg__ and __botium__ same way as __context__. 
-* JavaScript as string:
-```
-  SIMPLEREST_REQUEST_HOOK: `
-    requestOptions.body = {bodyField: 'val'}
-    context.contextField = 'val'
-  `
-```
-* Java script module:
-```
-  SIMPLEREST_REQUEST_HOOK: `<module name>`
-```
-the module must be a single function.:
-```
-module.exports = ({ requestOptions, context }) => {
-   requestOptions.body = { bodyField: 'val' }
-   context.contextField = 'val'
-}
-```
+You can use this capability same way as [__SIMPLEREST_REQUEST_HOOK__](https://github.com/codeforequity-at/botium-core/wiki/operation-mode-simplerest#simplerest_request_hook), just with __botMsg__ instead of __requestOptions__.
 
 ### SIMPLEREST_INIT_TEXT
 Some chatbots require an introductory "trigger" text from the user to start working (and maybe present a welcome message). To get the conversation rolling, the text in this capability is sent to the endpoint before actually starting the conversation. The context is evaluated (see SIMPLEREST_CONTEXT_JSONPATH), but the text response is ignored. 
