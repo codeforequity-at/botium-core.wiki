@@ -116,7 +116,7 @@ Botium extracts text, buttons, and media from response.:
   ]
 }
 ```
-You can use a hook which will be invoked before Botium processes this message. Use this hook to change the message, or read some extra info from response, or write to the Mustache variables (__context__,  __msg__, __botium__):
+You can use a hook which will be invoked before Botium processes this message. Use this hook to change the message, read some extra info from response, or write to the Mustache variables (__context__,  __msg__, __botium__):
 ```
 SIMPLEREST_RESPONSE_HOOK: `
   botMsg.messageText = botMsg.messageText || 'default message' 
