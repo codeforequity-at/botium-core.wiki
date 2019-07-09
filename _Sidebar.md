@@ -4,7 +4,4 @@
 2. [Botium Configuration](Botium-Configuration)
 3. [Botium Scripting](Botium-Scripting)
 4. [The Botium Grid](The-Botium-Grid)
-5. [Botium Core - Example Walkthrough](Botium-Core---Example-Walkthrough)
-    1. [Microsoft Bot Framework - Survey](Botium-Core---Example-Walkthrough)
-    2. [Dialogflow Testing Tutorial](DialogFlow-Testing-Tutorial)
-6. [Troubleshooting & Getting help](Troubleshooting)
+5. [Troubleshooting & Getting help](Troubleshooting)
