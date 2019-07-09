@@ -1,1 +1,0 @@
-The connector for Dialogflow is available as Botium plugin ([here](https://github.com/codeforequity-at/botium-connector-dialogflow) is the repository)
