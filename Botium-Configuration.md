@@ -1,1 +1,0 @@
-Moved to https://botium-docs.readthedocs.io/
