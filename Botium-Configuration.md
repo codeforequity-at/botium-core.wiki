@@ -1,1 +1,1 @@
-Moved to https://botium.atlassian.net/wiki/spaces/BOTIUM/pages/360603/Botium+Configuration
+Moved to https://botium-docs.readthedocs.io/
