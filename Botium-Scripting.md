@@ -1,1 +1,0 @@
-Moved to https://botium.atlassian.net/wiki/spaces/BOTIUM/pages/491664/Botium+Scripting
